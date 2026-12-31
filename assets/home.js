@@ -6,6 +6,7 @@ const compact=matchMedia('(max-width:1020px)');
 let idx=-1,filter='',lastY=0;
 function filterList(){
  const q=$('query').value.toLowerCase().trim().split(/\s+/);
+ $('grid').classList.toggle('filtered',Boolean(filter||$('query').value.trim()));
  let count=0;
  cards.forEach((card,i)=>{
    const x=items[i];

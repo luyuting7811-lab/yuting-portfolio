@@ -4,6 +4,8 @@
 
 从 [Reefline](https://luyuting7811-lab.github.io/yuting-portfolio/#p11) 开始，按「下一件」依次体验校园取件、提示词检索和个人精力管理。手机可点「全部作品」回到封面墙。
 
+[看制作过程 · 从商品到主图](https://luyuting7811-lab.github.io/yuting-portfolio/#p19)　同款火焰线碗，如何选场景、排六张图、核对买家能得到什么？
+
 ## 项目索引
 
 | 作品 | 方向 | 设计重点 | 目录 |
@@ -24,6 +26,7 @@
 | [Little Loop Atelier](https://luyuting7811-lab.github.io/yuting-portfolio/#p18) | 视觉影像 | 浏览实体商品与数字图解的不同场景和店铺视觉。 | [little-loop/](./little-loop/) |
 | [为什么而活](https://luyuting7811-lab.github.io/yuting-portfolio/#p25) | 视觉影像 | 一部关于人工智能与人生意义的横屏动画短片。 | [purpose/](./purpose/) |
 | [反刍](https://luyuting7811-lab.github.io/yuting-portfolio/#p26) | 视觉影像 | 竖屏短片表现一场争执结束后不断回想的心理过程。 | [rumination/](./rumination/) |
+| [从商品到主图](https://luyuting7811-lab.github.io/yuting-portfolio/#p19) | 视觉影像 | 从同款换景、组图顺序与数字商品案例，了解 Etsy 商品图的制作过程。 | [making-of/](./making-of/) |
 
 ## 本地预览
 

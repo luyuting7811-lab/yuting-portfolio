@@ -1,3 +1,4 @@
+const restoreEarlyQuery=document.getElementById('promptSearch').value;
 // Deck data contract: { id, category, suit, rank, title, prompt, author }.
 // Replace these arrays with crawler/API data without changing the interaction layer.
 const starterDeck=[
@@ -632,3 +633,5 @@ $('refreshCommunity').addEventListener('click',event=>{
 $('promptSearch').addEventListener('input',()=>{selectedFromDirectory=false;queueSearch()});
 $('clearSearch').addEventListener('click',queueSearch);
 $('promptSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('browseCards').click()}});
+
+if(restoreEarlyQuery){$('promptSearch').value=restoreEarlyQuery;$('promptSearch').dispatchEvent(new Event('input'))}

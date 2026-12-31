@@ -66,3 +66,11 @@ body.showing #mast{display:none}body.showing main{height:100dvh}}
 
 @media(min-width:1021px) and (max-width:1360px){.cap span{display:none}.filters button{padding-inline:6px}.controls{gap:10px}.cap strong{font-size:13px}}
 @media(min-width:1021px){.cap{flex-wrap:nowrap}.cap span{min-width:0;text-align:right;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.cap strong{flex:none}}
+
+.feature{display:flex;align-items:center;min-height:44px;font-size:14px}
+.feature img{object-fit:cover;width:44px;height:32px;margin-right:10px}
+#index{--step:clamp(32px,calc((100dvh - 131px)/21),44px)}
+#grid:not(.filtered) [data-open="19"]{display:none}
+@media(max-width:1020px){#index{--step:44px}}
+@media(max-width:600px){.feature{font-size:12px;padding-right:0;border:0}.feature img{width:30px;height:30px;margin-right:6px}.feature span{display:none}}
+@media(max-width:369px){#mast{gap:6px;padding:0 9px}.feature img{display:none}.git{font-size:11px}}
