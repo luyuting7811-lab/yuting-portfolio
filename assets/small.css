@@ -1,0 +1,31 @@
+[hidden]{display:none!important}
+body,main,article,aside,section,div,header{min-width:0}
+img,iframe,video{max-width:100%}
+header a.solo{display:none}
+@media(max-width:740px){
+ body{overflow-wrap:anywhere}
+ main{width:100%;max-width:100%;padding-inline:16px!important;box-sizing:border-box}
+ .stack,.spread,.row{gap:12px;flex-wrap:wrap;max-width:100%}
+ button,select,.row a,header a{min-height:44px;max-width:100%;white-space:normal}
+ input,select,textarea{font-size:16px;max-width:100%;min-width:0}
+ .text,.reader,p,article,.en{font-size:16px;line-height:1.75;word-break:normal;overflow-wrap:anywhere}
+ .text img{height:auto}
+ a,button{touch-action:manipulation}
+ .text table{display:block;overflow:auto;max-width:100%}
+ .text pre{white-space:pre-wrap}
+ header{flex-wrap:wrap}
+ #grid,#cover{max-width:100%}
+ #album{width:100%}
+ dialog{max-width:96vw}
+}
+
+@media(max-width:740px){
+ main,.stack,.stack>*,.layout,.reader{min-width:0!important;max-width:100%}
+ .stack{grid-template-columns:minmax(0,1fr)}
+ .layout aside#toc{max-height:160px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ .layout aside#toc button{white-space:normal;padding:4px;font-size:13px}
+ .hero:has(#mainpic){margin-inline:-16px}
+ #plan{max-height:66svh}
+ .reader .hscroll{max-width:100%;overflow-x:auto}
+ .reader table{font-size:14px}
+}

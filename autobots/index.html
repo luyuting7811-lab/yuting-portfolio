@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AutoBots 无人车队品牌视觉与运营设计</title><link href="../assets/studio.css" rel="stylesheet"/><link href="../assets/editorial.css" rel="stylesheet"/><style>:root{--bg:#111214;--ink:#f5f5f4;--ac:#fd5b4a}
+#viewer{padding:3vh 0 2vh;scroll-margin-top:8px;gap:14px}#slide{max-height:63vh;object-fit:contain;width:100%}#full{display:block}.film{display:flex;position:relative;overflow:auto;scrollbar-width:thin;gap:10px;max-width:100%;padding:5px 1px}.film button{padding:0;flex:none;opacity:.6;border:0}.film img{height:50px}.film .seen{opacity:1;outline:2px solid var(--ac);outline-offset:2px}#prev,#next{border:none;padding:6px 0}#viewer .spread a{font-size:13px}
+main{padding-top:3vh}h1{font:850 italic clamp(31px,5.6vw,92px)/1 Ui,sans-serif;letter-spacing:-.065em}h1 i{color:var(--ac)}#slide{max-height:54vh}#viewer{gap:8px}#chapters button[aria-pressed=true]{color:#101010;background:var(--ac)}#full{background:#18191c;padding:6px}#viewer:has(.film>button:only-child) .film,#viewer:has(.film>button:only-child) #prev,#viewer:has(.film>button:only-child) #next{display:none}.ref{margin-top:0}#slide{max-height:56vh}.film img{height:62px}.film{justify-content:safe center}#chapters{gap:6px}#chapters button{font-size:13px}</style><link rel="stylesheet" href="../assets/small.css"></head><body><header><span>AutoBots　/　品牌与赛事</span><a class="solo" href="../index.html" target="_top">全部作品 ↗</a></header><main><div class="spread"><h1>AutoBots <i>Racing</i></h1><small>车队视觉　 /　APEX 智驾冲线</small></div><div class="stack" id="viewer"><div class="spread"><div class="row" id="chapters"></div><a id="raw" target="_blank">放大本页 ↗</a></div>
+<div class="spread"><button id="prev">← 上一页</button><span class="cap" id="page"></span><button id="next">下一页 →</button></div>
+<a id="full" target="_blank" title="查看大图"><img alt="原作页面" id="slide"/></a><div class="film" id="film"></div><article class="text wide" id="more"></article></div><section class="ref"><h3>车队运营与活动原件</h3></section></main><dialog id="info"><button onclick="this.parentElement.close()">关闭</button></dialog><div id="toast"></div><script src="../assets/marked.js"></script><script>const el=id=>document.getElementById(id),D={"pages":[["赛季视觉",["../assets/autobots/slide-0-0.webp","../assets/autobots/slide-0-3.webp","../assets/autobots/slide-0-5.webp"],"../assets/autobots/slide-0-0.webp"],["车队海报",["../assets/autobots/slide-1-0.webp"],"../assets/autobots/slide-1-0.webp"],["工牌系统",["../assets/autobots/slide-2-0.webp","../assets/autobots/slide-2-1.webp","../assets/autobots/slide-2-2.webp","../assets/autobots/slide-2-3.webp"],"../assets/autobots/slide-2-0.webp"],["招募推文",["../assets/autobots/slide-3-0.webp","../assets/autobots/slide-3-1.webp"],"../assets/autobots/slide-3-0.webp"],["APEX 活动提案",["../assets/autobots/slide-4-0.webp","../assets/autobots/slide-4-1.webp","../assets/autobots/slide-4-2.webp","../assets/autobots/slide-4-3.webp","../assets/autobots/slide-4-4.webp","../assets/autobots/slide-4-5.webp","../assets/autobots/slide-4-6.webp","../assets/autobots/slide-4-7.webp","../assets/autobots/slide-4-8.webp","../assets/autobots/slide-4-9.webp","../assets/autobots/slide-4-10.webp","../assets/autobots/slide-4-11.webp"],"../assets/autobots/slide-4-0.webp"]]};
+function tabs(id,names,cb,start=0){
+ const box=el(id);box.replaceChildren()
+ names.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{for(const x of box.children)x.setAttribute('aria-pressed',x===b);cb(i)};box.appendChild(b)})
+ box.children[start].click()
+}
+function md(id,s){const box=el(id);box.innerHTML=marked.parse(s);box.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});box.querySelectorAll('table').forEach(t=>{let x=document.createElement('div');x.className='hscroll';t.replaceWith(x);x.append(t)})}
+function article(id,s){let box=el(id);box.replaceChildren();for(let x of s.split('\n').filter(x=>x.trim())){let p=document.createElement('p');p.textContent=x;box.append(p)}box.scrollTop=0}
+function show(id){el(id).hidden=false;el(id).scrollIntoView({behavior:'smooth',block:'start'})}
+
+let section=0,pos=0
+function flip(k){
+ let files=D.pages[section][1];if(!files.length)return
+ pos=Math.max(0,Math.min(files.length-1,k));el('slide').src=el('full').href=el('raw').href=files[pos];el('page').textContent=String(pos+1).padStart(2,'0')+'　/　'+String(files.length).padStart(2,'0');el('prev').disabled=!pos;el('next').disabled=pos===files.length-1
+ let choice=el('film').children[pos];for(let x of el('film').children)x.classList.toggle('seen',choice===x)
+ el('film').scrollLeft=Math.max(0,choice.offsetLeft-el('film').offsetWidth*.45)
+}
+function select(i){
+ section=i;let [name,imgs,file,text]=D.pages[i]
+ el('raw').hidden=!imgs.length;el('raw').href=imgs.length?imgs[pos]||imgs[0]:'#more';el('film').replaceChildren();el('more').replaceChildren()
+ el('full').hidden=el('prev').parentNode.hidden=el('film').hidden=!imgs.length
+ if(!imgs.length){md('more',text);return}
+ imgs.forEach((x,j)=>{let b=document.createElement('button');b.innerHTML='<img src="'+x+'" loading="lazy" alt="第 '+(j+1)+' 页">';b.onclick=()=>flip(j);el('film').append(b)});flip(0)
+}
+tabs('chapters',D.pages.map(x=>x[0]),select);el('prev').onclick=()=>flip(pos-1);el('next').onclick=()=>flip(pos+1)
+window.addEventListener('keydown',e=>{if(e.key=='ArrowRight')flip(pos+1);if(e.key=='ArrowLeft')flip(pos-1)})
+</script></body></html>

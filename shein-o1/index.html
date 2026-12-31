@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>SHEIN AI 创新挑战赛 O1 爆品早知道 | 卢雨婷</title><link href="../assets/studio.css" rel="stylesheet"/><style>:root{--bg:#121412;--ink:#f3f5eb;--ac:#c6fa56}
+h1{font-size:clamp(44px,6.9vw,125px);letter-spacing:-.06em}#pass{font:600 1.33em/1 Ui;letter-spacing:-.049em;margin-inline:.13em}#grid{width:100%;height:clamp(140px,29vh,400px);display:block;margin:12px 0;cursor:crosshair}
+#item{font-size:13px}#controls{display:grid;grid-template-columns:1.9fr 1fr .86fr;gap:5vw;align-items:center}#controls>div+div{border-left:1px solid var(--line);padding-left:2vw}.num{font-size:clamp(35px,4.4vw,80px)}#reset{border:0;font-size:12px;padding:5px}i{display:inline-block;width:9px;height:9px;background:var(--ac)}.no{background:#71776b}summary{cursor:pointer;font-size:14px}details>*+*{margin-top:20px}strong{font-size:1.6em}main{padding-top:3.5vh}
+@media(max-width:710px){#controls{grid-template-columns:1fr 1fr;gap:14px}#controls>div:first-child{grid-column:span 2}#grid{height:160px}#item{gap:3px;font-size:11px}#controls>div+div{padding-left:14px}#batch{display:inline-flex}#scale{display:block;margin-top:8px}strong{font-size:1.2em}}
+</style>
+<link rel="stylesheet" href="../assets/small.css"><body><header><div><b>24</b>　SHEIN　/　O1</div><div><button onclick="el('info').showModal()">依据</button><a class="solo" href="../index.html" target="_top">全部作品 ↗</a></div></header>
+<main>
+<small style="color:#c6fa56">交互原型　/　合成数据演示，未使用比赛原始记录</small>
+<div class="stack"><div class="spread"><h1>放行<span class="acc" id="pass"></span>件</h1><div><div class="row" id="batch"></div><small id="scale"></small></div></div>
+<section><div class="spread"><small>← 高分在左　/　一格一件，点选查验</small><small><i></i> 放行　 <i class="no"></i> 驳回</small></div>
+<canvas aria-label="上新决策分布，点选可查看商品" id="grid"></canvas>
+<div class="spread mono" id="item"></div></section>
+<div id="controls"><div><div class="spread"><label for="loss">驳回成本权重</label><b class="acc" id="weight"></b></div><input id="loss" max="200" min="30" step="1" type="range" value="100"/><div class="spread"><small>谨慎上新</small><button id="reset">恢复默认权重</button><small>宁可放行</small></div></div>
+<div><small id="metric"></small><div class="num" id="money"></div></div>
+<div><small id="metric2"></small><div class="num" id="fail"></div></div>
+</div>
+<div class="spread line"><div class="row"><button class="cta" id="output">导出当前决策 ↓</button><button id="bad"></button></div><small id="change"></small></div>
+<details><summary>如何读这张图</summary><p>每个格子代表一件模拟商品。点击格子查看评分和决定。向右拉动滑块，错过畅销款的代价变高，更多商品会放行。按「查看临界商品」可逐一检查最接近阈值的款。</p><p>展示版将风险简化为两类。设畅销概率为 p，放行的预期损失为 3 × (1 − p)，驳回的预期损失为 10 × p × 权重。用较小的损失决定是否放行，平均损失按默认权重计算。两种场景均为程序生成，数值仅用来解释交互。</p></details></div></main><dialog id="info"><button onclick="this.parentNode.close()">关闭</button><h2>SHEIN O1 · 新品决策</h2><p>竞赛课题的界面演示。用合成数据解释错拒和误放之间的取舍，未展示真实商品、模型预测或赛事成绩。</p></dialog><div id="toast" role="status"></div>
+<script src="../assets/studio.js"></script><script>// Public illustration. No challenge data, labels, scores or IDs are distributed.
+function sample(n,tilt){
+ return Array.from({length:n},(_,i)=>{
+   const score=1-i/n, mix=Math.sin(i*35.771)*.08;
+   const p=Math.max(.001,Math.min(.999,Math.pow(score,tilt)+mix))
+   const pass=3*(1-p),reject=10*p
+   return ['DEMO-'+String(i+1).padStart(4,'0'),'模拟商品',score,0,0,0,0,0,pass,reject,+(pass<=reject),null]
+ })
+}
+const VAL=sample(1500,1.6),PUBLIC=sample(1500,2.7)
+const D=null,ID='ly3-24';
+let rows=VAL,ok=[],focus=0,losses=[],pool=[],step=-1;
+const g=el('grid'),ctx=g.getContext('2d'),ls=el('loss')
+group('batch',['常规场景','保守场景'],i=>{rows=i?PUBLIC:VAL;focus=0;draw()})
+function selectItem(i){
+ focus=i;let r=rows[i];
+ el('item').innerHTML='<b>'+r[0]+'　'+esc(r[1])+'</b><span>评分 '+r[2].toFixed(3)+'　'+(ok[i]?'<b class=acc>放行</b>':'驳回')+(r[11]?'　真值 '+r[11]+'　损失 '+losses[i]:'　模拟')+'</span>'
+ paint()
+}
+let size=1,cols=1,height=0,x0=0
+function paint(){
+ let W=g.width=Math.round(g.clientWidth*2),H=g.height=Math.round(g.clientHeight*2)
+ cols=Math.max(1,Math.floor(Math.sqrt(rows.length*W/H)));let lines=Math.ceil(rows.length/cols)
+ size=W/cols;height=H/lines;x0=(W-cols*size)/2
+ for(let j=0;j<rows.length;j++){
+  let x=x0+Math.floor(j/lines)*size,y=(j%lines)*height
+  ctx.fillStyle=ok[j]?'#c6fa56':'#4c5049';ctx.fillRect(x,y,size-1.5,height-1.5)
+  if(j==focus){ctx.fillStyle='#fff';ctx.fillRect(x,y,size,height);ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.strokeRect(x,y,size,height)}
+ }
+ let x=x0+(Math.floor(focus/lines)+.5)*size,y=(focus%lines+.5)*height
+ ctx.strokeStyle='#fff';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(x,y,size*.91,0,7);ctx.stroke()
+}
+g.onclick=e=>{let k=Math.floor(e.offsetX*2/size)*Math.ceil(rows.length/cols)+Math.floor(e.offsetY*2/height);selectItem(Math.min(rows.length-1,k))}
+function draw(){
+ let val=false,rate=ls.value/100
+ ok=rows.map(r=>rate==1?!!r[10]:r[8]<=rate*r[9])
+ losses=rows.map((r,i)=>val?(ok[i]?[0,0,2,3,4]:[12,8,2,0,0])['SABCD'.indexOf(r[11])]:r[ok[i]?8:9])
+ let count=ok.filter(Boolean).length,delta=rows.filter((r,i)=>ok[i]!=r[10]).length
+ el('pass').textContent=fmt(count);el('weight').textContent=rate.toFixed(2)+' ×'
+ el('scale').textContent=fmt(rows.length)+' 件　/　放行率 '+(100*count/rows.length).toFixed(1)+'%'
+ el('metric').textContent=val?'实际平均损失 ↓':'模拟平均损失 ↓'
+ el('money').textContent=(losses.reduce((a,b)=>a+b,0)/rows.length).toFixed(4)
+ pool=rows.map((r,i)=>i).filter(i=>val?(!ok[i]&&'SA'.includes(rows[i][11])):true).sort((i,j)=>val?losses[j]-losses[i]:Math.abs(rows[i][8]-rate*rows[i][9])-Math.abs(rows[j][8]-rate*rows[j][9]))
+ el('fail').textContent=fmt(val?pool.length:rows.length-count)
+ el('metric2').textContent=val?'错拒 S / A 款':'驳回件数'
+ el('bad').textContent=val?'逐件看错拒 →':'查看临界商品 →';el('bad').disabled=!pool.length;step=-1
+ el('change').textContent=fmt(delta)+' 件改变决定　/　排序保持原分'
+ selectItem(focus)
+}
+el('bad').onclick=()=>selectItem(pool[++step%pool.length])
+ls.oninput=draw;el('reset').onclick=()=>{ls.value=100;draw()}
+el('output').onclick=()=>download('item_id,score,decision\r\n'+rows.map((r,i)=>[r[0],r[2],ok[i]?'放行':'驳回'].join(',')).join('\r\n'),(rows==VAL?'demo-a':'demo-b')+'-权重'+ls.value+'.csv')
+window.addEventListener('resize',paint);draw()
+</script></body></html>

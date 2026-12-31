@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>金融 Agent 评测 · 卢雨婷</title><link href="../assets/style.css" rel="stylesheet"/><style></style><script src="../assets/charts.js"></script><style>body{font-size:16px}.wrap{max-width:1400px}.head{height:65px}.intro h1{font-size:clamp(30px,4.6vw,68px)}details>summary{list-style:none}.foot{line-height:1.8}.head a{font-size:14px}.tag{font-size:12px}.wrap>section{min-width:0}button:focus-visible{outline-color:currentColor}button{font-size:14px}a:focus-visible{outline:2px dashed currentColor}
+@media(max-width:600px){.head .tag{font-size:10px}.wrap{padding-inline:18px}.head a{font-size:13px}.wrap p{font-size:15px}.head{height:56px}}
+body{background:#10161d;color:#f0f5f8}.head,.line,.row,.sheet,.ev,.foot{border-color:#35414b}.desk{padding:6vh 0 50px}.desk h1{font-size:clamp(34px,4.6vw,68px);margin-top:9px}.desk .tag{letter-spacing:.08em;color:#a5beca}.bench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(260px,1fr);gap:6vw;align-items:center;margin-top:32px}#bars{height:clamp(300px,40vh,500px)}.readout{border-left:1px solid #38444e;padding:3vh 0 3vh 3vw}.readout>b{font:480 clamp(43px,5.2vw,90px)/1.28 G;letter-spacing:-.055em;font-variant-numeric:tabular-nums;display:block}.readout .tools{margin:30px 0}.readout a{font-size:14px}.readout p{color:#b6e1c9}.ev{border-block:1px solid #35414b}.ev summary{font-size:18px;padding:20px 0}.ev summary:after{content:'＋';float:right}.ev[open] summary:after{content:'−'}.ev .grid{margin-bottom:24px}.intro p,small,.foot,.tag,.fine{color:#aebfcb}.sheet{background:#19232c}button{color:#cedce2;border-color:#4c5962;background:#10161d}button:hover{background:#283541}button.on,button.on:hover,.solid,.solid:hover{background:#d3f6db;color:#112520}.number{color:#c2f0cf}#validate{scroll-margin-top:16px}#region .mono{font-size:13px}.ev p{font-size:15px}#logs .row span{color:#c2f0cf}@media(max-width:770px){.bench{grid-template-columns:100%;gap:22px;margin-top:10px}.desk{padding:24px 0}.desk>.row{gap:14px}.readout{padding:0;border:0;display:grid;grid-template-columns:1fr auto;align-items:center}.readout>#which{grid-column:1/-1}.readout .tools{margin:15px 0;gap:5px}.readout button{padding:7px 10px}.readout p{font-size:13px}.readout a{font-size:12px}#bars{height:270px}.ev summary{font-size:15px}}
+</style><link rel="stylesheet" href="../assets/small.css"><body><main class="wrap"><header class="head"><a class="solo" href="../index.html" target="_top">全部作品 ↗</a><span class="tag">LYT　/　22　金融 Agent 评测</span></header><div style="padding:12px 0;color:#cbd9e5;font-size:13px">练习复盘　/　原测评未通过，C05 五个地区的销售额与合计已对照 <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" rel="noopener noreferrer" style="text-decoration:underline" target="_blank">Apple 2025 年报 ↗</a> 核实。其余评测按原记录展示。</div><section class="desk"><div class="row"><div><div class="tag">APPLE　/　FORM 10-K　·　FY 2025</div><h1>营收核验</h1></div><div class="tools" id="yr"><button class="on" id="both">两年对比</button><button id="delta">同比变化</button></div></div>
+<div class="bench"><div><div aria-label="按地区比较苹果两个财年的净销售额，数值可在下方表格查询" id="bars" role="img"></div><small>2024 与 2025 财年　·　百万美元　 /　 取自原评测标准答案</small></div><aside class="readout"><small id="which"></small><b id="howmuch"></b><p id="difference"></p><div class="tools"><button id="all">全部</button><button aria-label="上一区域" id="back">←</button><button aria-label="下一区域" id="forward">→</button></div><a class="under" href="#validate">模拟错误并校验 ↓</a></aside></div></section>
+<details class="ev"><summary>双产品实测　 /　原回答与计算依据</summary>
+<div class="grid"><section class="sheet stack"><div class="tag">C01　/　DB-C01-R1　原回答摘录</div><h2>“2025 财年合并总净销售额（Total net sales）：$416,161”</h2><p>同一回答标明财年截止日 2025-09-27 和原报表单位百万美元。原记录判定通过，依据为 10-K 合并利润表第 29 页与回答中的 SEC 来源。</p><a class="under" href="https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" rel="noopener noreferrer" target="_blank">打开报告所引 SEC 原文 ↗</a></section>
+<section class="sheet stack"><div class="tag">C03　/　同比复算</div><div class="number" id="growth"></div><p class="mono">(416,161 − 391,035) / 391,035</p><p>两期都用百万美元。2025 财年截至 9 月 27 日，2024 财年截至 9 月 28 日。百分比仅在末步四舍五入。</p></section></div>
+</details><section class="intro" id="validate"><h2>C05　五个地区，能加回合并数吗？</h2><p>使用原评分表摘录的年报第 22 页分部业绩数据。试着漏掉一个地区，或改动单位，看看校验如何拦住错误导出。</p><div class="tools"><button class="on" id="ok">原始数据</button><button id="miss">模拟漏行</button><button id="wrong">模拟单位错配</button></div></section>
+<div class="grid"><div id="region"></div><section class="sheet stack"><small>合计 · 百万美元</small><div class="number" id="sum"></div><p aria-live="polite" id="test"></p><button class="solid" id="csv">导出复算 CSV</button></section></div>
+<section class="intro"><h2>同题记录　/　2026.09.27</h2><div id="logs"></div><p class="fine">腾讯元宝网页端与豆包 Windows 端在默认对话中使用相同问题。两者均有可见检索线索，内部调用不可判定。只在新会话复测了 C01，不能据此作总体排名。沿用原评测的通过判定，未补造数值分数。</p></section><footer class="foot">本页复算使用既有实测记录和评分表，未重新运行两款产品。已省略包含账号信息的截图。</footer></main><script>const el=id=>document.getElementById(id),safe=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+function download(file,text,type='text/plain;charset=utf-8'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert('本机无法保存，请先导出。');return false}}
+
+const source=[['Americas',178353],['Europe',111032],['Greater China',64377],['Japan',28703],['Rest of Asia Pacific',33696]]
+el('validate').insertAdjacentHTML('beforeend','<details style="margin:20px 0"><summary>手动改一行，看总额差多少</summary><p>独立演练 · 百万美元</p><select id="re3" aria-label="地区"></select> <input type=number id="in3" aria-label="替换金额" min=0 step=1><p id="diff3"></p></details>')
+el('re3').innerHTML=source.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')
+function diff3(){let x=el('in3'),d=+x.value-source[+el('re3').value][1];el('diff3').textContent=!x.value||!x.checkValidity()?'请输入非负整数':'合并 '+(416161+d).toLocaleString()+'　/　'+(d?'偏差 '+d.toLocaleString():'与年报一致')}
+el('in3').oninput=diff3;el('re3').onchange=()=>{el('in3').value=source[+el('re3').value][1];diff3()};el('re3').onchange()
+el('growth').textContent=((416161/391035-1)*100).toFixed(2)+'%'
+function check(mode){
+ for(let id of ['ok','miss','wrong'])el(id).classList.toggle('on',id===mode)
+ const r=source.slice(0,mode==='miss'?4:5),u=mode==='wrong'?'美元':'百万美元',sum=r.reduce((a,b)=>a+b[1],0)
+ el('region').innerHTML=r.map(([k,v])=>'<div class="line row"><span>'+k+'</span><span class="mono">'+v.toLocaleString('en-US')+' '+u+'</span></div>').join('')
+ const valid=u==='百万美元'&&r.length===5&&sum===416161
+ el('sum').textContent=u==='美元'?'—':sum.toLocaleString('en-US')
+ el('test').textContent=valid?'通过 · 5 行齐全，差额 0，单位一致。':u==='美元'?'拦截 · 表头单位与年报不符，暂停加总。':'拦截 · 缺少亚太其他地区，差额 '+(416161-sum).toLocaleString('en-US')+' 百万美元。'
+ el('csv').disabled=!valid
+ el('csv').onclick=()=>{if(valid)download('FY2025-region-check.csv','Region,NetSales,Unit,FiscalEnd\r\n'+r.concat([['Total',sum]]).map(([k,v])=>[k,v,'USD millions','2025-09-27'].join(',')).join('\r\n'),'text/csv')}
+}
+for(const mode of ['ok','miss','wrong'])el(mode).onclick=()=>check(mode);check('ok')
+el('logs').innerHTML=['C01-R1 · 取数与出处','C03-R1 · 两期与增速','C05-R1 · 地区 CSV','C01-R2 · 新会话复测'].map(x=>'<div class="line row"><b>'+x+'</b><span>腾讯元宝　通过</span><span>豆包　通过</span></div>').join('')
+</script><script>
+const chart=echarts.init(el('bars'),null,{renderer:'svg'}),labels=['美洲','欧洲','大中华区','日本','亚太其他地区'],prior=[167045,101328,66952,25052,30658],now=source.map(t=>t[1])
+let selected=-1,delta=false
+function paint(j){
+ selected=j;let a=j===-1?416161:now[j],b=j===-1?391035:prior[j]
+ el('which').textContent=(j===-1?'全部地区':labels[j])+'　 /　 FY 2025'
+ el('howmuch').textContent=a.toLocaleString('en-US')
+ el('difference').textContent=(a>b?'增长 ':'下降 ')+Math.abs(100*(a/b-1)).toFixed(2)+'%'
+ const series=(name,arr,color)=>({name,type:'bar',barWidth:delta?22:12,barGap:'20%',data:arr.map((v,k)=>({value:v,itemStyle:{opacity:j===-1||j===k?1:.5,color:v<0?'#ff997d':color,borderRadius:2}}))})
+ chart.setOption({animationDuration:340,grid:{top:40,bottom:22,left:95,right:28},textStyle:{color:'#becbd4',fontFamily:'G,Microsoft YaHei'},legend:{left:85,itemWidth:10,itemHeight:10,icon:'rect',textStyle:{color:'#cedce3'},selectedMode:false},tooltip:{trigger:'axis',confine:true,axisPointer:{type:'shadow'}},xAxis:{type:'value',axisLabel:{color:'#aab8c6',formatter:x=>x===0?'0':x/1000+'k',hideOverlap:true},splitNumber:innerWidth<600?3:5,splitLine:{lineStyle:{color:'#293540'}}},yAxis:{type:'category',data:labels,inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#eff7fc',fontSize:13,margin:15}},series:delta?[series('净增减 · 百万美元',now.map((x,k)=>x-prior[k]),'#a5dfb7')]:[series('FY 2024',prior,'#61788e'),series('FY 2025',now,'#a9edc1')]},true)
+}
+chart.on('click',e=>paint(e.dataIndex));el('back').onclick=()=>paint(selected<=0?4:selected-1);el('forward').onclick=()=>paint((selected+1)%5);el('all').onclick=()=>paint(-1)
+for(const id of ['both','delta'])el(id).onclick=()=>{delta=id==='delta';el('both').classList.toggle('on',!delta);el('delta').classList.toggle('on',delta);paint(selected)}
+window.addEventListener('resize',()=>chart.resize());paint(-1)</script></body></html>

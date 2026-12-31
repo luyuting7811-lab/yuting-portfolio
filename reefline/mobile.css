@@ -1,0 +1,1 @@
+@media (max-width:720px){.inside main,.inside article,.inside section,.inside div{min-width:0}.inside h1,.inside h2,.inside p{overflow-wrap:anywhere}.inside h1{font-size:clamp(35px,9vw,60px)}.inside img{max-width:100%}.reefnav a,.cartnav button,.ocean .go{min-height:44px;display:inline-flex;align-items:center}.inside button,.inside input,.inside select{min-height:44px}}
