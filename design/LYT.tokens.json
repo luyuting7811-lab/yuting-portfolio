@@ -77,6 +77,45 @@
         "alpha": 1,
         "hex": "#117BAC"
       }
+    },
+    "mist": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.945098,
+          0.9686275,
+          0.9647059
+        ],
+        "alpha": 1,
+        "hex": "#F1F7F6"
+      }
+    },
+    "tide": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7686275,
+          0.8862745,
+          0.9058824
+        ],
+        "alpha": 1,
+        "hex": "#C4E2E7"
+      }
+    },
+    "deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431373,
+          0.2039216,
+          0.254902
+        ],
+        "alpha": 1,
+        "hex": "#0B3441"
+      }
     }
   },
   "Space": {

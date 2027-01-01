@@ -5,6 +5,7 @@
 @font-face{font-family:LYTZh;src:url(zh.woff2) format('woff2');font-weight:400 750;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 :root{
  --ink:#171916;--quiet:#60635f;--paper:#ffffff;--line:#dedfda;--sea:#064759;--ring:#117bac;
+ --divider:#d3e3e2;--mist:#f1f7f6;--tide:#c4e2e7;--deep:#0b3441;
  --ui:Geist,LYTZh,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
  --editor:LYTTitle,Georgia,"Times New Roman",serif;
  --body:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;

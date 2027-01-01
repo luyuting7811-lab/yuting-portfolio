@@ -2,7 +2,7 @@
 
 **[在线浏览全部作品 ↗](https://luyuting7811-lab.github.io/yuting-portfolio/)**
 
-15 件作品。先在 [Reefline](https://luyuting7811-lab.github.io/yuting-portfolio/#p11) 试着拖动产品，或通过首页的目录按钮快速浏览所有项目。按 / 搜索，打开作品后用「全部作品」回到刚才的位置。
+15 件作品。先在 [Reefline](https://luyuting7811-lab.github.io/yuting-portfolio/#p11) 试着拖动产品，或通过首页的「目录」查看全部项目。按 / 搜索，打开作品后点左上角的返回箭头，回到刚才的位置。工具栏聚焦时可用 ← 和 → 切换作品。
 
 - [Little Loop Atelier](https://luyuting7811-lab.github.io/yuting-portfolio/#p18) 同一只火焰线碗的两套生图方案，以及五款亲子钩织数字图解的视觉预览。
 - [SUNJOY](https://luyuting7811-lab.github.io/yuting-portfolio/#p13) 从易海课程写作流程到三篇双语稿，可定位英文锚文本和品牌原配图。
@@ -44,6 +44,6 @@
 
 ## 展示范围
 
-SUNJOY 的首图是 AI 生成的情境示意，三篇修订稿中的配图按钮分别指向品牌官网。Little Loop 展示商品视觉与自制的单页目录预览，完整图解未收录。数字图解和品牌标识的相关权利归原权利人所有。个人课程项目不代表商业合作或投放结果。
+产品设计与品牌策划的六张封面是 AI 生成的玻璃小景，点开可查看原项目。SHEIN O1 封面按默认演示中的 1,500 个模拟样本绘制。SUNJOY 的首图是 AI 生成的情境示意，三篇修订稿中的配图按钮分别指向品牌官网。Little Loop 展示商品视觉与自制的单页目录预览，完整图解未收录。数字图解和品牌标识的相关权利归原权利人所有。个人课程项目不代表商业合作或投放结果。
 
 旧作品直达路径保留转向，先前分享的网址仍可使用。

@@ -20,10 +20,12 @@ buttons.forEach(b=>b.onclick=()=>filterList(b.dataset.filter));
 $('top').onclick=()=>home.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
 function search(){
   let n=0;
-  const parts=$('query').value.toLowerCase().trim().split(/\s+/);
+  const compact=t=>t.normalize('NFKC').toLowerCase().replace(/[\s·/×-]/g,'');
+  const parts=$('query').value.trim().split(/\s+/).map(compact);
   links.forEach((a,i)=>{
     const x=items[i],pool=Object.values(x).join(' ') + (x.k==='18'?' Etsy 主图 生成 图解 钩织 亲子':'');
-    a.hidden=!parts.every(t=>pool.toLowerCase().includes(t));
+    const terms=compact(pool+cards[i].querySelector('.summary').textContent);
+    a.hidden=!parts.every(t=>terms.includes(t));
     if(!a.hidden)n++;
   });
   for (const group of $('index').children) group.hidden=!group.querySelector('a:not([hidden])');
@@ -36,12 +38,12 @@ function directory(focus){
   dialog.showModal();
   if(focus)$('query').focus();else $('dismiss').focus();
 }
-$('find').onclick=()=>directory(true);
-$('menu').onclick=()=>directory(false);
+$('find').onclick=()=>directory(!matchMedia('(pointer:coarse)').matches);
+home.addEventListener('scroll',()=>home.classList.toggle('has-scroll',home.scrollTop>2),{passive:true});
 $('dismiss').onclick=()=>dialog.close();
 $('query').oninput=search;
 $('query').onkeydown=e=>{
-  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('index').querySelector('a:not([hidden])')?.click()}
+  if(e.key==='Enter'&&!e.isComposing&&!e.repeat){e.preventDefault();$('index').querySelector('a:not([hidden])')?.click()}
 };
 $('clear').onclick=()=>{$('query').value='';search();$('query').focus()};
 dialog.addEventListener('click',e=>{
@@ -53,16 +55,28 @@ function clean(){
   if(frame){ frame.onload=null;frame.remove();frame=null; }
 }
 function fail(){
+  clearTimeout(timer);
   $('progress').hidden=true;
   $('error').hidden=false;
 }
 function onKey(e){
   if(dialog.open||e.defaultPrevented||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='Escape'&&idx>=0){e.preventDefault();go('')}
-  if(e.key==='/'&&idx===-1){e.preventDefault();directory(true)}
+  if(e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+  if(e.key==='/'){e.preventDefault();directory(true)}
+  if(idx>=0&&e.currentTarget===window&&e.target?.closest?.('#tools')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
+  }
 }
 function display(i){
   const item=items[i],href=item.slug+'/index.html'+(['13','18'].includes(item.k)?'?v=3':'');
+  const list=sequence(),n=list.indexOf(item);
+  $('position').textContent=(n+1)+' / '+list.length;
+  for(const [control,delta,label] of [['prev',-1,'上一件'],['next',1,'下一件']]){
+    const dest=list[(n+delta+list.length)%list.length];
+    $(control).title=label+' · '+dest.n;
+    $(control).setAttribute('aria-label',$(control).title);
+  }
   $('name').textContent=item.n;$('launch').href=$('external').href=href;
   document.title=item.n+' · 卢雨婷';
   const cover=cards[i].cloneNode(true);
@@ -103,6 +117,9 @@ function render(){
   if(i===idx)return;
   if(idx===-1){scrollY0=home.scrollTop;opener=document.activeElement;}
   idx=i;
+  // A search can jump to a different category. Keep the gallery's filter for return.
+  const active=i<0?filter:(items[i].c==='独立站'?'':items[i].c);
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));
   for(const a of links) {
     if(items[i]?.k===a.dataset.open)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
@@ -111,15 +128,19 @@ function render(){
   $('viewer').hidden=i===-1;
   if(i===-1){
     home.scrollTop=scrollY0;document.title=title;
+    if(opener?.closest?.('#directory'))opener=$('find');
     if(opener?.isConnected&&opener!==document.body&&!home.inert)opener.focus({preventScroll:true});
     clean();$('poster').replaceChildren();return;
   }
   display(i);
-  if(!document.activeElement.closest('#tools'))$('home').focus({preventScroll:true});
+  if(!document.activeElement?.closest('#tools'))$('home').focus({preventScroll:true});
 }
 function go(k){
   const hash=k?'#p'+k:'#all';
-  if(location.hash!==hash)history.pushState(null,'',hash);
+  if(location.hash!==hash){
+    if(idx<0)history.pushState(null,'',hash);
+    else history.replaceState(null,'',hash);
+  }
   render();
 }
 document.addEventListener('click',e=>{
@@ -131,9 +152,14 @@ document.addEventListener('click',e=>{
 });
 $('home').onclick=()=>go('');
 $('retry').onclick=()=>display(idx);
+function sequence(){
+  const current=items[idx];
+  if(!filter||!current)return items;
+  const group=items.filter(x=>x.c===current.c);
+  return group.length>1?group:items;
+}
 function step(d){
-  let list=items.filter(x=>!filter||x.c===filter);
-  if(!list.includes(items[idx])||list.length<2)list=items;
+  const list=sequence();
   go(list[(list.indexOf(items[idx])+d+list.length)%list.length].k);
 }
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
