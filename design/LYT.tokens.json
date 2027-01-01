@@ -1,0 +1,214 @@
+{
+  "Palette": {
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0901961,
+          0.0980392,
+          0.0862745
+        ],
+        "alpha": 1,
+        "hex": "#171916"
+      }
+    },
+    "quiet": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3764706,
+          0.3882353,
+          0.372549
+        ],
+        "alpha": 1,
+        "hex": "#60635F"
+      }
+    },
+    "paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8705882,
+          0.8745098,
+          0.854902
+        ],
+        "alpha": 1,
+        "hex": "#DEDFDA"
+      }
+    },
+    "sea": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235294,
+          0.2784314,
+          0.3490196
+        ],
+        "alpha": 1,
+        "hex": "#064759"
+      }
+    },
+    "ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0666667,
+          0.4823529,
+          0.6745098
+        ],
+        "alpha": 1,
+        "hex": "#117BAC"
+      }
+    }
+  },
+  "Space": {
+    "s1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "s2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "s3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "s4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "s5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "s6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "s7": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "s8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "hit": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      }
+    },
+    "canvas": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    },
+    "curve": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    }
+  },
+  "Type": {
+    "Display": {
+      "$type": "fontFamily",
+      "$value": "Source Serif 4"
+    },
+    "Controls": {
+      "$type": "fontFamily",
+      "$value": "Geist"
+    },
+    "Chinese": {
+      "$type": "fontFamily",
+      "$value": "Noto Sans SC"
+    }
+  },
+  "Text": {
+    "Caption": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    },
+    "Body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "Title": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "Heading": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    }
+  },
+  "Motion": {
+    "Transition": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.23,
+        "unit": "s"
+      }
+    }
+  }
+}

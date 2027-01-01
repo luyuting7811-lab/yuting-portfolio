@@ -1,0 +1,21 @@
+/* Shared typography, scale and interaction tokens. */
+@font-face{font-family:Geist;src:url(sans.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:LYTTitle;src:url(serif-normal.woff2) format('woff2');font-weight:350 650;font-display:swap}
+@font-face{font-family:LYTTitle;src:url(serif-italic.woff2) format('woff2');font-style:italic;font-weight:350 650;font-display:swap}
+@font-face{font-family:LYTZh;src:url(zh.woff2) format('woff2');font-weight:400 750;font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+:root{
+ --ink:#171916;--quiet:#60635f;--paper:#ffffff;--line:#dedfda;--sea:#064759;--ring:#117bac;
+ --ui:Geist,LYTZh,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ --editor:LYTTitle,Georgia,"Times New Roman",serif;
+ --body:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+ --hit:44px;--canvas:1280px;--curve:16px;
+ --transition:230ms cubic-bezier(.2,.75,.25,1);
+ font-family:var(--ui);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;
+}
+::selection{background:#bbe6e5;color:#09262d}
+input,textarea{caret-color:var(--sea)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
