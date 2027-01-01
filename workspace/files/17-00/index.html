@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="description" content="快看 MAP 校园取件服务品牌策划与社媒传播课堂演示。基于本地原型，区分当前能力、目标体验与待验证事项。">
+<title>快看 MAP · 把取件信息连到货架</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#slide-1" aria-label="快看 MAP，返回封面"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 10h9v9H8zM23 21h9v9h-9z"/><path d="M13 19v8h10" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><span>快看 <b>MAP</b></span></a>
+ <span class="edition">简化社媒内容策划案 · 课程作业</span>
+ <button class="text-button" id="tocOpen" aria-haspopup="dialog">目录 <span aria-hidden="true">☰</span></button>
+</header>
+<main id="deck">
+ <section class="slide cover" id="slide-1" data-title="快看 MAP" aria-labelledby="title-1">
+  <div class="cover-copy"><h1 id="title-1">快看 <span>MAP</span></h1><p class="cover-line">把取件信息，<br>连到货架。</p><p class="lead">简化社交媒体内容策划案<br>基于校园取件网页原型的品牌提案</p><div class="status-line"><span class="tag current">本地网页原型</span><span>八项作业要求对齐版 · 2026.11</span></div></div>
+  <div class="cover-visual" aria-label="取件信息关联货架的概念示意"><div class="ticket"><small>取件信息 · 演示数据</small><strong>582 462</strong><span>货架 A-03 / 2 层 / 18 格</span></div><div class="link-line"><span>信息与位置关联 · 产品设想</span><i></i></div><div class="cover-map"><img src="assets/map.png" alt="原项目驿站地图页面截图，A-03 默认选中"><span class="image-caption">原型真实界面 · 货架位置为示意</span></div></div>
+  <aside class="speaker-note">开场：我们关注的不是“收到取件码”这一刻，而是之后能不能找到对应货架。快看 MAP 是这次策划提出的新品牌，素材原型仍使用“校园快递”名称。本演示不代表服务已经上线，所有码、包裹数量、货架与站点名称均为演示内容。</aside>
+ </section>
+ <section class="slide" id="slide-2" data-title="01 项目目标" aria-labelledby="title-2">
+
+  <h2 id="title-2">项目目标：验证信息与货架能否接上</h2>
+  <p class="subtitle">快看 MAP 沿用团队的校园取件项目：以现有网页原型为基础，完成一周社媒内容测试策划。</p>
+  <div class="scene"><blockquote>“码我有了，<br>可 <em>A-03</em> 在哪儿？”<footer>新生小林 · 虚构角色与对白 / 情境假设</footer></blockquote><div class="scene-journey"><div><span class="step-num">1</span><h3>希望解决的具体问题</h3><p>不熟悉驿站的学生，可能难以把取件信息中的货架号与现场位置对应。</p></div><div class="breakpoint"><span class="step-num">2</span><h3>项目目标</h3><p>探索“查看取件信息 → 理解货架位置”的连贯体验，并用原型任务找出流程卡点。</p><strong>先验证是否有帮助，再完善真实数据与地图</strong></div><div><span class="step-num">3</span><h3>本次作业交付</h3><p>明确人群与传播目标，规划六条内容、一条完整短视频及一周排期。</p></div></div></div>
+  <p class="footnote">项目目标关注产品体验是否成立；第 8 页传播目标关注学生是否愿意参加原型反馈测试。均为计划，尚无实测成果。</p>
+  <aside class="speaker-note">截图要求选择熟悉的真实品牌或产品。按用户要求保留快看 MAP：它依托团队实际存在的课程网页原型，本次为其提出品牌名与内容策划，不能写成已商业运营的服务。上面的困难是待验证假设，需先问学生最近一次怎么取件、在哪一步停顿，也应确认现场标识是否已足够。</aside>
+ </section>
+ <section class="slide" id="slide-3" data-title="02 品牌与产品" aria-labelledby="title-3">
+
+  <h2 id="title-3">品牌与产品：当前能力、预期利益与依据</h2>
+  <p class="subtitle">快看 MAP 是本次品牌名；原项目仍名为“校园快递”。核心概念是把取件信息关联到驿站货架地图。</p>
+  <div class="schedule-wrap"><table class="product-evidence"><thead><tr><th>产品功能</th><th>用户可能得到的利益</th><th>信息来源 / 当前边界</th></tr></thead><tbody>
+  <tr><td><b>首页集中入口</b><br>取件码、身份码、地图</td><td>更容易找到相关功能入口</td><td><code>index.html</code><br>“3 件待取”为静态示例，无多件管理证据</td></tr>
+  <tr><td><b>取件信息卡</b><br>码、货架号、层格、复制按钮</td><td>核对取件信息时，能同时看到货架提示</td><td><code>pickup.html</code><br>单条演示数据；跳地图未传货架参数</td></tr>
+  <tr><td><b>驿站货架地图</b><br>A 区货架手动点选</td><td>帮助理解货架号在示意布局中的位置</td><td><code>map.html</code><br>默认 A-03，B 区待补，非真实站点测绘</td></tr>
+  <tr><td><b>身份码展示</b><br>刷新示意条形码</td><td>探索核验入口能否更易查找</td><td><code>barcode.html</code><br>随机示意图案，无真实认证或出库能力</td></tr>
+  </tbody></table></div>
+  <p class="prototype-warning">用户利益均为预期，尚待测试；没有真实平台、订单或驿站数据接入。视觉依据另见 <code>style.css</code>，四页截图见第 7 页。</p>
+  <aside class="speaker-note">来源是用户提供的四个 HTML 与 style.css 的实际代码和页面，不是第三方测评或调研。原型里的“从平台抓取”等文字不证明接入已经实现。三项问题假设：新生难对应货架位置、多件信息可能分散、身份核验入口可能难找；优先验证第一项，后两项分别通过多包裹经历访谈和站点规则确认。不要把预期利益写成已测效率提升。</aside>
+ </section>
+ <section class="slide" id="slide-4" data-title="03 用户画像" aria-labelledby="title-4">
+
+  <h2 id="title-4">核心用户：第一次到陌生驿站的小林</h2>
+  <p class="subtitle"><span class="tag hypothesis">策划画像 / 待验证</span> 聚焦一个具体用户与使用场景，再补充其他学生的需求。</p>
+  <div class="persona-layout"><article class="persona-main"><h3>小林 · 刚入学的新生</h3><p class="persona-quote">“我知道要拿哪件，<br>但还不知道货架在哪。”</p><dl><dt>情境</dt><dd>第一次来到校园某驿站，手机里有取件信息，但不熟悉货架布局。</dd><dt>任务</dt><dd>核对 A-03 / 层格，再把编号与现场位置对应。</dd><dt>阻碍</dt><dd>分区与编号可能难读懂；是否构成困扰需访谈确认。</dd><dt>期待</dt><dd>看完取件信息后，有清楚的地图入口和货架提示。</dd></dl></article><div class="persona-secondary"><article><h3>在哪接触快看 MAP？</h3><p>拟通过校园话题短视频、获准发布的班级群介绍。</p><small>渠道使用习惯为假设；先问目标学生平常在哪看校园信息。</small></article><article><h3>补充人群</h3><p>常取件学生可能更在意查码；多包裹学生可能更需要信息核对。</p><small>分别验证：地图是否多余？是否真的需要多件列表？</small></article><p class="footnote">小林不是受访者，不使用虚构年龄占比、使用频次或满意度。当前原型不支持真实多包裹管理。</p></div></div>
+  <aside class="speaker-note">建议邀请 5–8 位同学进行探索性访谈与任务观察，属于拟招募规模，不是已完成样本。先围绕不熟悉站点的新生验证，再找熟悉驿站者作对照。记录其查码、读图与寻找现场标识的过程，避免把所有麻烦都归因于缺少地图。</aside>
+ </section>
+ <section class="slide" id="slide-5" data-title="快看 MAP 的核心概念" aria-labelledby="title-5">
+  <h2 id="title-5">快看 MAP：给取件信息一个位置</h2><p class="subtitle">核心设想：建立驿站地图模型，把取件信息关联到对应货架。</p>
+  <div class="concept-flow"><div><small>取件信息 · 演示数据</small><strong>582 462</strong><p>取件码 / A-03 / 2 层 / 18 格</p></div><div class="connector"><span>关联规则</span><b>→</b><small>待研发</small></div><div class="blue-block"><small>驿站地图 · 目标体验</small><strong>A-03</strong><p>在正确站点的地图里高亮货架</p></div></div>
+  <div class="truth-columns"><article><h3><span class="dot current-dot"></span>当前原型</h3><p>取件详情显示货架信息；链接可打开地图，地图默认选中 A-03。</p></article><article><h3><span class="dot target-dot"></span>目标体验</h3><p>选择某件包裹后，地图随该包裹定位到正确货架。</p></article><article><h3><span class="dot pending-dot"></span>需要补齐</h3><p>数据来源、站点与货架编码、页面参数传递、地图采集和维护。</p></article></div>
+  <aside class="speaker-note">地图模型在这里指“可维护的站点、分区、货架布局与编号关系”，不承诺 3D、室内定位或自动路线导航。当前 pickup.html 链接仅为 map.html，没有参数；两页都出现 A-03 来自各自写死的示例，不能当作自动关联已实现。</aside>
+ </section>
+ <section class="slide" id="slide-6" data-title="目标取件体验" aria-labelledby="title-6">
+  <h2 id="title-6">取件信息与地图，接成一段体验</h2><p class="subtitle"><span class="tag target">目标体验 / 演示设想</span> 完整流程还需要数据关联与现场验证。</p>
+  <ol class="journey"><li><span>1</span><h3>看取件信息</h3><p>确认是哪一件<br>读到货架、层与格</p><small class="current-text">现有：单条静态详情</small></li><li><span>2</span><h3>打开对应地图</h3><p>带入站点和货架<br>无需再次选择</p><small class="pending-text">现有仅跳页；参数待研发</small></li><li><span>3</span><h3>识别货架位置</h3><p>理解所在分区<br>对照现场货架标识</p><small class="current-text">现有：A 区点选示意</small></li><li><span>4</span><h3>现场找到包裹</h3><p>核对层格与包裹<br>按站点规则核验</p><small class="pending-text">现场可用性待验证</small></li></ol>
+  <div class="journey-bottom"><b>身份码是辅助入口</b><p>原型能展示、刷新示意条形码；真实身份认证与出库核验尚未实现。</p></div>
+  <aside class="speaker-note">这四步是理想体验说明，不是完整功能演示。当前可操作的是“复制静态码 → 点链接 → 查看默认 A-03 → 手动点选货架”。实际找到包裹必须到现场验证，不应在录屏中用虚构成功提示代替。若未来缺少货架关联信息，应明确提示信息不足，并提供人工查看或求助入口，这也是待研发的异常流程。</aside>
+ </section>
+ <section class="slide prototype-slide" id="slide-7" data-title="真实原型与能力边界" aria-labelledby="title-7">
+  <h2 id="title-7">四个真实页面，能演示到哪一步？</h2><p class="subtitle"><span class="tag current">当前原型截图</span> 点击界面打开原始页面副本；页面保留原名称“校园快递”。</p>
+  <div class="screenshots"><figure><button data-prototype="index" aria-label="打开首页原型"><img src="assets/index.png" alt="校园快递首页截图，包含取件码、身份码、地图入口"></button><figcaption><strong>首页入口</strong><span>三个模块入口；“3 件”是示例</span></figcaption></figure><figure><button data-prototype="pickup" aria-label="打开取件码原型"><img src="assets/pickup.png" alt="取件码页面截图，展示582462及A-03的18格"></button><figcaption><strong>取件详情</strong><span>静态信息、复制码、跳地图</span></figcaption></figure><figure><button data-prototype="map" aria-label="打开地图原型"><img src="assets/map.png" alt="A区地图截图，可点选24个示意货架"></button><figcaption><strong>驿站地图</strong><span>A 区点选；B 区尚未补充</span></figcaption></figure><figure><button data-prototype="barcode" aria-label="打开身份码原型"><img src="assets/barcode.png" alt="身份码页面截图，条形码为生成的示意图案"></button><figcaption><strong>身份码</strong><span>刷新示意图案，无真实核验</span></figcaption></figure></div>
+  <p class="prototype-warning">待修正：初始 A-03 为 18 格，重新点选 A-03 后变成 4 格。取件页与地图尚无统一数据关联。</p>
+  <aside class="speaker-note">素材来自本批读取的 index.html、pickup.html、map.html、barcode.html 和 style.css。首页“从平台抓取”等文案不是接入证据，代码未提供平台接口。条形码是 32 根 CSS 线条的示意图案，刷新会随机产生尾号。打开演示副本后可测试页面现有按钮；复制在某些本地浏览器中会回退为提示文本。不要把示意身份码拿去真实出库。</aside>
+ </section>
+ <section class="slide" id="slide-8" data-title="04 传播目标与三个指标" aria-labelledby="title-8">
+
+  <h2 id="title-8">传播目标：让新生愿意参加一次原型测试</h2>
+  <p class="subtitle"><span class="tag target">一周拟执行</span> 面向不熟悉驿站的新生，用“有取件码，然后呢？”带出快看 MAP 的原型反馈邀请。</p>
+  <div class="goal-statement"><b>一个传播目标</b><p>让接触内容的目标新生，愿意参加一次快看 MAP 原型反馈测试。</p></div>
+  <div class="rubric-metrics"><article><span>认知前提</span><h3>① 准确认知率</h3><p>能说出“取件信息关联货架”的人数<br>÷ 实际回答人数</p><small>内容展示后开放提问；误以为已接平台也记录。</small></article><article><span>意愿转化</span><h3>② 测试意愿率</h3><p>明确表示愿意测试的人数<br>÷ 被明确邀请人数</p><small>评论“试试”或现场明确报名；同人去重。</small></article><article><span>反馈产出</span><h3>③ 具体反馈率</h3><p>提出至少一条具体反馈的人数<br>÷ 实际参与测试人数</p><small>具体到页面、步骤或地图位置；记录问题与原因。</small></article></div>
+  <p class="footnote">三个指标均需人工记录分子、分母与日期；尚无结果或达标值。首轮建立基线，再定目标；分母为 0 时记“暂无数据”。</p>
+  <aside class="speaker-note">项目目标是验证产品体验，传播目标是争取目标用户参与反馈。主创意“有取件码，然后呢？”：情境演绎接真实录屏，容易引入地图；风险是夸大困难，必须标注情境假设。另两个方向作为后续承接：“货架号对号入座”用互动图文帮助理解地图；“一起改好这张地图”用于测试招募与反馈。它们是策划判断，没有已验证的传播效果。指标1先确认理解，指标2衡量报名意愿，指标3判断参与者能否产生可改进意见，不把点赞当作产品验证。现场演示与线上发布结果分开记录。</aside>
+ </section>
+ <section class="slide" id="slide-9" data-title="05–06 内容支柱与六条选题" aria-labelledby="title-9">
+  <h2 id="title-9">六条内容，让认识变成一次反馈</h2><p class="subtitle">快看 MAP 内容顺序：认出问题 → 理解关联 → 体验原型并反馈。</p>
+  <div class="content-pillars"><article><span class="pillar-order">认识问题</span><h3>取件现场的疑问</h3><ol><li><b>有取件码，然后呢？</b><p>新生情境短视频，接原型录屏。</p></li><li><b>你取件时，哪一步最容易停住？</b><p>图文提问，收集具体经历。</p></li></ol><footer>CTA：描述一次经历，不预设一定困难。</footer></article><article><span class="pillar-order">理解产品</span><h3>信息怎么连到货架</h3><ol start="3"><li><b>快看 MAP 的 A-03 在哪？</b><p>示意地图找货架，解释选中状态。</p></li><li><b>这版原型能做什么？</b><p>四页录屏，明确当前与待研发能力。</p></li></ol><footer>CTA：用一句话说说快看 MAP 是什么。</footer></article><article><span class="pillar-order">体验与反馈</span><h3>一起把流程改清楚</h3><ol start="5"><li><b>试走一次：看码 → 看地图</b><p>招募任务测试，观察停顿位置。</p></li><li><b>我们准备先改哪一处？</b><p>有反馈就回应；未收集则列待测清单。</p></li></ol><footer>CTA：评论“试试”报名，体验后指出一个卡点。</footer></article></div>
+  <aside class="speaker-note">六条是拟发布选题，不是已有帖子。邀请体验前要准备可访问的入口；当前交付只是本地文件，不生成假二维码或无效公开链接。评论中不要求提交真实取件码、手机号、订单或身份码。第六条要依实际收集情况写，不能虚构“大家都说好用”。</aside>
+ </section>
+ <section class="slide" id="slide-10" data-title="07 单篇内容：短视频脚本" aria-labelledby="title-10">
+  <h2 id="title-10">短视频脚本：有取件码，然后呢？</h2><p class="subtitle">形式：约 30 秒竖屏短视频 · 钩子 → 场景 → 原型 → 边界 → 测试邀请；拟发布内容。</p>
+  <div class="script-table" role="table" aria-label="重点短视频分镜脚本"><div class="script-row table-head"><span>时段</span><span>画面 / 产品演示</span><span>字幕 / 旁白</span></div><div class="script-row"><b>0–3s</b><p>演员看手机，再看示意货架编号；叠字“情境演绎”。</p><p>“码有了，A-03 在哪？”</p></div><div class="script-row"><b>3–7s</b><p>纯文字切入，出现快看 MAP 品牌名。</p><p>“快看 MAP 想把取件信息和货架位置连起来。”</p></div><div class="script-row"><b>7–16s</b><p>录制 pickup.html：展示 A-03 / 18 格 → 点“打开地图”。</p><p>“当前原型：查看示例信息，再打开地图。”<small>持续角标：演示数据 / 本地原型</small></p></div><div class="script-row"><b>16–23s</b><p>录制 map.html 默认 A-03；可点 A-04 展示手动选架。</p><p>“地图可点选；随包裹自动定位是目标功能。”<small>不把默认 A-03 剪成已自动关联</small></p></div><div class="script-row"><b>23–30s</b><p>品牌收尾 + 测试邀请；入口未就绪时仅征集测试意愿。</p><p>“愿意试试快看 MAP？评论‘试试’，一起找出看不懂的地方。”</p></div></div>
+  <p class="footnote">素材：团队自录原型、文字画面；场景镜头需自行拍摄并获许可，也可用标注“情境示意”的文字镜头替代。</p>
+  <aside class="speaker-note">可用发布配文：《有取件码，然后呢？》第一次去陌生驿站，货架号能不能帮你找到方向？快看 MAP 想把取件信息和货架位置连起来。目前是课堂网页原型：能看示例信息、打开地图并手动点选货架，自动关联与真实数据仍待完善。愿意参加一次原型反馈测试，评论“试试”；我们先确认入口，再安排测试。#快看MAP #校园取件 #原型共创。拍摄不要出现他人面部、真实订单或身份码。本演示没有编造驿站实拍。手动点选后层格按代码公式变化，只用于证明按钮可点，不表示真实包裹位置；具体不一致见第七页。发布前先修正或在视频说明里披露。30 秒是脚本时长规划，不是已测完成时长。</aside>
+ </section>
+ <section class="slide" id="slide-11" data-title="08 一周排期" aria-labelledby="title-11">
+  <h2 id="title-11">一周发布计划：先备好入口，再邀请体验</h2><p class="subtitle"><span class="tag target">拟执行计划</span> D1 为团队确认启动日；具体日期、人员和发布权限待定。</p>
+  <div class="schedule-wrap"><table class="schedule"><thead><tr><th>时间</th><th>主题 / 形式</th><th>素材</th><th>发布目的</th><th>团队待办</th></tr></thead><tbody><tr><td>D1</td><td>准备日，不发布</td><td>页面副本、任务单</td><td>保证体验可用</td><td>研发核验入口；策划确认渠道与披露</td></tr><tr><td>D2</td><td>① 有码之后？ / 短视频</td><td>演绎镜头 + 真实录屏</td><td>让学生认识场景</td><td>内容制作字幕；全组审核能力描述</td></tr><tr><td>D3</td><td>② 哪步停住？ / 提问图文</td><td>情境文字卡</td><td>收集实际取件经历</td><td>运营整理评论，避免诱导回答</td></tr><tr><td>D4</td><td>③ A-03 在哪？ / 互动图文</td><td>原型地图截图</td><td>理解编号与位置</td><td>内容标注示意；运营记录误读</td></tr><tr><td>D5</td><td>④ 能做什么？ / 录屏图文</td><td>四页原型与边界说明</td><td>形成准确产品认知</td><td>研发核对功能；内容补充待开发项</td></tr><tr><td>D6</td><td>⑤ 试走一次 / 测试招募</td><td>已验证入口、任务说明</td><td>观察体验与停顿</td><td>入口可用才发；研究记录任务结果</td></tr><tr><td>D7</td><td>⑥ 先改哪里 / 回应帖</td><td>实际反馈或待测清单</td><td>说明下一步，邀请补充</td><td>全组定优先级，无反馈就如实说明</td></tr></tbody></table></div>
+  <aside class="speaker-note">角色是建议分工，不是已确认负责人。入口未准备好时，D6 改为课堂本地演示加口头报名，不发布“点击即用”的承诺。一天一条是初始安排，可根据团队能力调整；没有预算与流量目标的假设。D7 不写不存在的反馈数据。</aside>
+ </section>
+ <section class="slide" id="slide-12" data-title="八项作业对应与下一步" aria-labelledby="title-12">
+
+  <h2 id="title-12">八项要求已串起，下一步用测试补证据</h2>
+  <p class="subtitle">快看 MAP 以现有原型为依据完成策划；产品是否有用、学生是否愿意参与，都留给真实验证。</p>
+  <div class="closing-grid"><div class="assignment-map"><h3>作业要求 → 演示位置</h3><dl><dt>01 项目目标</dt><dd>第 2 页：具体问题与本次交付</dd><dt>02 品牌与产品</dt><dd>第 3 页：功能、预期利益、信息来源</dd><dt>03 用户画像</dt><dd>第 4 页：小林与首次取件场景</dd><dt>04 传播目标</dt><dd>第 8 页：一个目标、三个匹配指标</dd><dt>05 内容支柱</dt><dd>第 9 页：问题 / 产品 / 体验反馈</dd><dt>06 具体选题</dt><dd>第 9 页：六条选题逐步递进</dd><dt>07 单篇内容</dt><dd>第 10 页：形式、分镜文案、CTA</dd><dt>08 一周排期</dt><dd>第 11 页：主题、形式、素材、待办</dd></dl></div><div class="next"><h3>发布前，团队先确认</h3><ul><li><b>关联：</b>修正 A-03 层格不一致，确认跳转参数与编号规则。</li><li><b>地图：</b>确认采集许可、现场标识对应与维护人员。</li><li><b>数据：</b>确认真实信息来源、授权方式与最少必要字段。</li><li><b>体验：</b>先验证手机入口，再招募；补充缺失信息与 B 区提示。</li><li><b>反馈：</b>准备任务单，明确人工计数和意见整理方式。</li></ul><p class="footnote">入口未就绪时，只做课堂本地演示与意愿征集；不承诺公开可用或真实取件成功。</p></div></div>
+  <p class="closing-line">快看 MAP 希望连起的，是<strong>取件信息</strong>与<strong>货架位置</strong>。</p>
+  <aside class="speaker-note">课堂结尾可以概括：我们围绕一个具体的新生取件情境，提出信息关联货架地图的产品设想，用六条内容引导理解与反馈，再以三个指标验证传播是否有效。所有数据还未采集，不汇报虚构成果。原型任务只能验证页面理解与操作，不能推导真实取件效率或节省时间。</aside>
+ </section>
+</main>
+<footer class="controls"><div class="progress" aria-hidden="true"><i id="progressFill"></i></div><div class="control-left"><button id="notesToggle" class="text-button" aria-pressed="false">讲稿备注 <kbd>N</kbd></button><button id="fullscreen" class="text-button">全屏</button></div><span id="pageStatus" role="status" aria-live="polite">01 / 12</span><div class="control-right"><span class="key-hint">方向键翻页</span><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></div></footer>
+<dialog id="toc" aria-labelledby="tocTitle"><div class="dialog-head"><h2 id="tocTitle">演示目录</h2><button data-close="toc" aria-label="关闭目录">×</button></div><nav id="tocLinks" aria-label="跳转到演示页"></nav><p class="footnote">← → 翻页 · Home / End 首尾页 · N 备注 · Esc 关闭窗口</p></dialog>
+<dialog id="prototypeDialog" aria-labelledby="prototypeTitle"><div class="dialog-head"><h2 id="prototypeTitle">原型页面</h2><button data-close="prototypeDialog" aria-label="关闭原型">×</button></div><p class="demo-notice">原项目副本 · 所有取件码、身份码、数量与货架均为演示内容；未接入真实平台或订单。</p><iframe id="prototypeFrame" title="原型页面交互预览" src="about:blank"></iframe><a id="prototypeLink" href="prototype/index.html" target="_blank" rel="noopener">在新窗口打开原型 ↗</a></dialog>
+<script src="deck.js"></script>
+</body>
+</html>

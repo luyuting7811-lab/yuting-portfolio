@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="content-status" content="substantive">
+<meta name="artifact-kind" content="doc">
+<title>正大杯备赛纪要：先跑小循环再定选题</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --page-bg:#f6f7fb;
+  --card-bg:#ffffff;
+  --text:#1c2030;
+  --muted:#5b6172;
+  --accent:#4f46e5;
+  --accent-soft:#eceefe;
+  --secondary:#0e9488;
+  --secondary-soft:#e4f4f2;
+  --border:#e3e6ef;
+  --risk:#b42318;
+  --risk-soft:#fceceb;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page-bg:#10131c;
+    --card-bg:#171b28;
+    --text:#e8eaf2;
+    --muted:#a2a8bb;
+    --accent:#8b8bff;
+    --accent-soft:#22263f;
+    --secondary:#4fd0c2;
+    --secondary-soft:#16302e;
+    --border:#2a3042;
+    --risk:#ff8a80;
+    --risk-soft:#33201f;
+  }
+}
+html,body{background-color:var(--page-bg)}
+body{color:var(--text);font-family:var(--font);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:26px 16px 60px}
+@media(min-width:720px){.wrap{padding:44px 24px 84px}}
+
+/* ---------- 页头 ---------- */
+.head{padding-bottom:18px;border-bottom:1px solid var(--border)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(22px,5.5vw,29px);line-height:1.35;margin-top:8px;font-weight:800;letter-spacing:.01em}
+.lead{margin-top:10px;color:var(--muted);font-size:14.5px;max-width:660px}
+.lead strong{color:var(--text);font-weight:650}
+
+/* ---------- Part 与模块 ---------- */
+.part-head{display:flex;align-items:center;gap:10px;margin:32px 0 2px}
+.pnum{background:var(--accent-soft);color:var(--accent);padding:2px 9px;border-radius:6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.ptitle{font-size:18px;font-weight:750}
+.mod{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:18px 16px;margin-top:14px}
+@media(min-width:720px){.mod{padding:22px 24px}}
+.mod h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:16.5px;font-weight:750;margin-bottom:8px}
+.mod h3::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px;flex-shrink:0}
+.mod p{font-size:14px;margin:6px 0}
+.mod .sub{color:var(--muted);font-size:13px;line-height:1.65}
+strong{font-weight:650}
+.risk{color:var(--risk);font-weight:650}
+figure{margin:0}
+.fig{margin:14px 0 2px}
+figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+svg{width:100%;height:auto;display:block}
+
+/* ---------- 通用小组件 ---------- */
+.badge{font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700;white-space:nowrap}
+.badge.bad{background:var(--risk-soft);color:var(--risk)}
+.badge.good{background:var(--secondary-soft);color:var(--secondary)}
+.badge.soft{background:var(--page-bg);color:var(--muted);border:1px solid var(--border)}
+.insight{margin-top:10px;padding:9px 12px;background:var(--accent-soft);border-radius:9px;font-size:13px;color:var(--muted);line-height:1.6}
+.insight .tag{color:var(--accent);font-weight:800;margin-right:7px;font-size:12px}
+.duo{display:grid;gap:12px;margin-top:4px}
+@media(min-width:720px){.duo{grid-template-columns:1fr 1fr}}
+.panel{border:1px solid var(--border);border-radius:10px;padding:12px}
+.panel h4{font-size:13px;font-weight:750;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.pnote{font-size:12.5px;color:var(--muted);line-height:1.6}
+.concl{margin-top:10px;background:var(--page-bg);border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-size:12.5px;text-align:center;color:var(--muted)}
+.concl strong{color:var(--text)}
+
+/* ---------- 流程块 ---------- */
+.flow{display:flex;flex-direction:column;margin:10px 0 2px}
+.fstep{background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:13.5px;text-align:center;line-height:1.5}
+.fstep.sm{font-size:12px;padding:6px 6px}
+.fstep.end{background:var(--secondary-soft);color:var(--secondary);font-weight:700}
+.farr{text-align:center;color:var(--muted);font-size:13px;line-height:1.1;padding:3px 0}
+.splitrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pg{border:1px dashed var(--border);border-radius:8px;padding:6px;font-size:12px;text-align:center;color:var(--muted)}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 7px}
+.mchips span{font-size:11.5px;border:1px solid var(--border);border-radius:99px;padding:2px 9px;color:var(--muted)}
+
+/* ---------- 命题趋势 ---------- */
+.tl{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
+.tnode{flex:1;border:1px solid var(--border);border-radius:10px;padding:7px 6px;text-align:center;font-size:13px;background:var(--page-bg)}
+.tnode em{display:block;font-style:normal;color:var(--muted);font-size:11px}
+.tarr{color:var(--muted);flex-shrink:0}
+.trend{list-style:none;margin:0 0 12px}
+.trend li{font-size:13.5px;padding:5px 0;border-bottom:1px dashed var(--border)}
+.trend li:last-child{border-bottom:none}
+.dn{color:var(--muted);font-weight:800;margin-right:9px}
+.up{color:var(--secondary);font-weight:800;margin-right:9px}
+
+/* ---------- 数据层级 ---------- */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 2px}
+.pl{border-radius:9px;padding:8px 12px;font-size:12.5px;display:flex;gap:9px;align-items:center;justify-content:center;text-align:center;line-height:1.5}
+.pl .ln{font-size:11px;font-weight:800;flex-shrink:0}
+.l1{width:100%;background:var(--accent-soft)}.l1 .ln{color:var(--accent)}
+.l2{width:90%;background:var(--page-bg);border:1px solid var(--border)}.l2 .ln{color:var(--muted)}
+.l3{width:80%;background:var(--page-bg);border:1px solid var(--border)}.l3 .ln{color:var(--muted)}
+.l4{width:78%;background:var(--risk-soft)}.l4 .ln{color:var(--risk)}
+
+/* ---------- 平台表 ---------- */
+.ptable{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 2px}
+.ptable th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--border)}
+.ptable td{padding:7px 8px;border-bottom:1px dashed var(--border);vertical-align:top}
+.ptable tr:last-child td{border-bottom:none}
+.ptable td:first-child{font-weight:650}
+
+/* ---------- 清单 ---------- */
+.check{list-style:none;margin:8px 0 0}
+.check li{font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--border);line-height:1.6}
+.check li:last-child{border-bottom:none}
+.redline{list-style:none;margin:8px 0 0}
+.redline li{font-size:13.5px;padding:7px 0 7px 16px;position:relative;line-height:1.6}
+.redline li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:2px;background:var(--risk)}
+.diag{list-style:none;margin:8px 0 0}
+.diag li{font-size:13.5px;padding:7px 0 7px 16px;position:relative;line-height:1.6;border-bottom:1px dashed var(--border)}
+.diag li:last-child{border-bottom:none}
+.diag li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+
+/* ---------- 结语 ---------- */
+.closing{background:var(--accent-soft);border-color:var(--accent)}
+.closing .ctag{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:6px}
+.closing h3{margin-bottom:6px}
+</style>
+<style id="recording-agent-mobile-safety">
+/* Component-name-agnostic mobile safety net.
+   Structural guarantees are expressed against CSS Grid/Flex behaviour and
+   generic attribute hooks rather than a fixed class vocabulary, so generating
+   models may invent component names freely for any recording type. */
+*, *::before, *::after { box-sizing: border-box; }
+html { width: 100%; min-width: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { width: 100%; min-width: 0; margin: 0; overflow-wrap: break-word; }
+main, header, footer, nav, section, article, aside, figure, div, ul, ol, li, dl, dd, details { min-width: 0; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+pre, code, kbd, samp { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+h1, h2, h3, h4, h5, h6, p, li, td, th, dt, dd, blockquote, figcaption { overflow-wrap: anywhere; }
+input, textarea, select, button { max-width: 100%; font: inherit; }
+/* Any table gets a scroll container by intent or by generic hook. */
+.table-scroll, .table-wrap, .matrix-wrap, [data-table-scroll], [data-scroll-x] {
+  max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.table-scroll > table, .table-wrap > table, .matrix-wrap > table,
+[data-table-scroll] > table, [data-scroll-x] > table { margin: 0; }
+/* Numbered step rows: keep body copy out of the counter track. */
+.step-item, [data-step-item] { grid-template-columns: 32px minmax(0, 1fr) !important; }
+.step-item::before, [data-step-item]::before { grid-column: 1 !important; grid-row: 1 !important; }
+.step-item > :empty, [data-step-item] > :empty { display: none !important; }
+.step-item > *, [data-step-item] > * { grid-column: 2 !important; min-width: 0 !important; }
+.data-value, .metric-value, [data-value] { max-width: 100%; font-variant-numeric: tabular-nums; }
+/* A single surviving child of ANY grid spans the full row. Applied to every
+   element that declares a grid, so unknown component names are covered too. */
+[class*="grid"] > :only-child,
+[class*="board"] > :only-child,
+[class*="cluster"] > :only-child,
+[class*="row"] > :only-child,
+[class*="split"] > :only-child,
+[class*="cols"] > :only-child,
+[class*="columns"] > :only-child,
+[class*="layout"] > :only-child,
+[class*="panel"] > :only-child,
+[data-grid] > :only-child,
+[data-cols] > :only-child {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+@media (max-width: 600px) {
+  body { font-size: 14.5px !important; line-height: 1.62 !important; }
+  :where(body > main, body > .report-shell, body > .report, body > .container, body > [data-shell]) {
+    width: calc(100% - 40px) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+  h1 { font-size: 29px !important; line-height: 1.22 !important; letter-spacing: 0 !important; }
+  h2 { font-size: 22px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+  h3 { font-size: 16px !important; line-height: 1.42 !important; letter-spacing: 0 !important; }
+  /* Generic collapse: every multi-column grid becomes single column unless it
+     explicitly opts into staying paired (data-keep-columns) or is a table. */
+  [class*="grid"]:not([data-keep-columns]),
+  [class*="board"]:not([data-keep-columns]),
+  [class*="split"]:not([data-keep-columns]),
+  [class*="cols"]:not([data-keep-columns]),
+  [class*="columns"]:not([data-keep-columns]),
+  [class*="layout"]:not([data-keep-columns]),
+  [data-grid]:not([data-keep-columns]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  /* Compact numeric clusters may stay two-up, but a trailing odd card must
+     span both columns so no empty half-row is left on narrow screens. */
+  [data-keep-columns] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [data-keep-columns] > :last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  [data-span-all], [data-value-kind="formula"], [data-value-kind="range"] { grid-column: 1 / -1 !important; }
+  /* Horizontal flows become vertical. */
+  [class*="flow"], [class*="chain"], [class*="timeline"] { flex-direction: column !important; }
+  [class*="arrow"] { transform: rotate(90deg); min-height: 16px !important; }
+  table { font-size: 12.5px; }
+  th, td { padding: 9px 8px !important; }
+  nav { max-width: 100%; }
+  nav[data-scrollable] { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  button, summary, [role="button"] { min-width: 44px; min-height: 44px; }
+  nav a { display: inline-flex; min-width: 44px; min-height: 44px; padding: 6px 10px !important; align-items: center; justify-content: center; font-size: 12.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+<style id="recording-agent-first-viewport-safety">
+body > :first-child { margin-top: 0 !important; }
+:where(body, body > main, [class*="shell"], [class*="container"]) > :where(
+  [class*="hero"], [class*="cover"], [data-hero]
+):first-child {
+  min-height: auto !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  padding-top: min(40px, 8vw) !important;
+}
+@media (max-width: 600px) {
+  :where(body, body > main, [class*="shell"], [class*="container"]) > :where(
+    [class*="hero"], [class*="cover"], [data-hero]
+  ):first-child { padding-top: 20px !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <p class="eyebrow">组会纪要 · 正大杯市场调研大赛备赛</p>
+  <h1>正大杯备赛纪要：先跑小循环再定选题</h1>
+  <p class="lead">这次组会跟着备赛指导文档走：从第 18 页的 PPT 案例一路过到第 7 章检查清单，中间穿插命题环境、数据方法与一场财富闲聊。<strong>公共空间选题暂不定死——先用最简单的小流程跑通全链路，再回头定题。</strong></p>
+</header>
+
+<section>
+  <div class="part-head"><span class="pnum">Part 1</span><h2 class="ptitle">汇报怎么做</h2></div>
+
+  <article class="mod">
+    <h3>推导式 PPT，拒绝模板堆叠</h3>
+    <p>文档第 18 页摆了两种框架的对比。模板式的样子：先放目录，再来一页"第一部分"宣告，然后一串话配一张图反复平铺——像翻一本书，看不到思维。班里其他人用 AI 做出来的也多是这种感觉。推导式是每页往下推一层，<strong>让评委看见思路在走，而不是把所有东西摆上去</strong>。</p>
+    <figure class="fig" data-visual-id="ppt-structure-compare" data-visual-title="模板式与推导式 PPT 的页面组织" data-visual-type="结构对照图" data-visual-relation="模板式按目录、宣告页、图文块平铺无推导；推导式从样本一句话起，分流用户群像与问卷数据，层层推进到结论" data-visual-source="上来先写一个目录……一串话配个图……让他看到你的思维是一步一步往下走，而不是把所有东西都摆上去">
+      <div class="duo" data-grid>
+        <div class="panel">
+          <h4>模板式<span class="badge bad">无推导</span></h4>
+          <div class="flow">
+            <div class="pg">封面 · 目录</div>
+            <div class="farr">↓</div>
+            <div class="pg">"第一部分"宣告页</div>
+            <div class="farr">↓</div>
+            <div class="pg">一串话 ＋ 一张图</div>
+            <div class="farr">↓</div>
+            <div class="pg">一串话 ＋ 一张表 ……</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h4>推导式<span class="badge good">层层推进</span></h4>
+          <div class="flow">
+            <div class="fstep sm">问题与思路起点</div>
+            <div class="farr">↓</div>
+            <div class="fstep sm">先做分析，再展开调查</div>
+            <div class="farr">↓</div>
+            <div class="fstep sm">一句话说清：收集了什么样本</div>
+            <div class="farr">↓</div>
+            <div class="splitrow" data-grid>
+              <div class="fstep sm">目标用户群像</div>
+              <div class="fstep sm">问卷数量与信息</div>
+            </div>
+            <div class="farr">↓</div>
+            <div class="fstep sm">用这些数据推出分析与结论</div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </article>
+
+  <article class="mod">
+    <h3>框架从问题里长出来</h3>
+    <p>4P、PEST、SWOT 这类营销模型的变量和箭头出厂就定死了；我们要的是从问题出发、自己提出影响因素，<strong>按实际的推，不按模板的推</strong>。没背过模板关系不大——关键是别从看过的无数 PPT 里顺手沿袭，把逻辑一格一格对出来。学过的知识点（比如品牌传播"看见→理解→信任"三步走）也别先入为主：可以先分析、再调查、再提自己的思路。顺带过掉的：提案四要素一节基本没问题。</p>
+    <figure class="fig" data-visual-id="framework-origin-compare" data-visual-title="固定变量模型与从问题自建框架" data-visual-type="对照示意图" data-visual-relation="4P、PEST、SWOT 的变量与箭头出厂定死；自建框架从问题提出影响因素，按实际逻辑逐格推进" data-visual-source="4P PEST SWOT 每个变量都定好，模板箭头已定死；影响因素是我们自己提出来的……不是按照模板推，是按照实际的推">
+      <div class="duo" data-grid>
+        <div class="panel">
+          <h4>固定模型<span class="badge soft">变量出厂即定死</span></h4>
+          <div class="mchips"><span>4P</span><span>PEST</span><span>SWOT</span></div>
+          <p class="pnote">每个变量、每根箭头，模板里已经定好。</p>
+        </div>
+        <div class="panel">
+          <h4>自建框架<span class="badge good">团队做法</span></h4>
+          <div class="flow">
+            <div class="fstep sm">从问题出发</div>
+            <div class="farr">↓</div>
+            <div class="fstep sm">自己提出影响因素</div>
+            <div class="farr">↓</div>
+            <div class="fstep sm">按实际逻辑一格格推</div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </article>
+</section>
+
+<section>
+  <div class="part-head"><span class="pnum">Part 2</span><h2 class="ptitle">命题环境变了</h2></div>
+
+  <article class="mod">
+    <h3>命题企业在换血</h3>
+    <p>正大杯联合一批企业命题（口播提到问卷网、知网等），命题单位就是这些出题企业。趋势值得留意：<strong>企业数和直通名额在缩，优秀论文比例反而在涨</strong>——赛事在往"少而精"走。可以顺手搜一搜命题企业的共同点，判断命题取向。</p>
+    <figure class="fig" data-visual-id="session-trend" data-visual-title="14–16 届命题环境变化与命题企业构成" data-visual-type="趋势对照图" data-visual-relation="命题企业自 886 家逐届减少、国赛直通名额减少、优秀论文比例升高；纯消费品牌退场，数据与产业服务商进场" data-visual-source="企业数量从886……连国赛直通名额也变少了，优秀的论文比例增高了；纯消费品牌在退场……数据与产业服务商在进场">
+      <div class="tl">
+        <div class="tnode"><strong>14 届</strong><em>2023–2024</em></div>
+        <span class="tarr">→</span>
+        <div class="tnode"><strong>15 届</strong><em>2024–2025</em></div>
+        <span class="tarr">→</span>
+        <div class="tnode"><strong>16 届</strong></div>
+      </div>
+      <ul class="trend">
+        <li><span class="dn">↓</span>参与命题企业：自 14 届 886 家起逐届减少</li>
+        <li><span class="dn">↓</span>国赛直通名额：同步变少</li>
+        <li><span class="up">↑</span>优秀论文比例：升高</li>
+      </ul>
+      <div class="duo" data-grid>
+        <div class="panel">
+          <h4>退场<span class="badge bad">纯消费品牌</span></h4>
+          <p class="pnote">蒙牛这类卖货品牌退出命题。</p>
+        </div>
+        <div class="panel">
+          <h4>进场<span class="badge good">数据与产业服务商</span></h4>
+          <p class="pnote">小而精的高科技产业接棒。</p>
+        </div>
+      </div>
+      <figcaption>14 届＝2023–2024、15 届＝2024–2025；趋势为口播过读，未附逐年数值。</figcaption>
+    </figure>
+  </article>
+
+  <article class="mod">
+    <h3>两条选题路线，我们留自主</h3>
+    <p>企业命题一旦选了，从第一章就要围绕企业来写。本届部分命题企业偏广告投流、平时接触少，团队判断<strong>不跟，了解即可</strong>；自主选题路线保留。</p>
+    <figure class="fig" data-visual-id="topic-route-choice" data-visual-title="自主选题与企业命题两条路线" data-visual-type="对照示意图" data-visual-relation="企业命题须从第一章围绕企业展开，本届部分命题偏广告投流与团队不匹配；团队保留自主选题，热点集中在养老、健康、AI" data-visual-source="正大杯选题有两种路线……选企业命题从一开始就要围绕企业来说……你这企业有点太low了……单纯想借着这个广告投流的">
+      <div class="duo" data-grid>
+        <div class="panel">
+          <h4>自主选题<span class="badge good">我们的路线</span></h4>
+          <p class="pnote">从自己的问题出发，影响因素与推进节奏都自己定。</p>
+        </div>
+        <div class="panel">
+          <h4>企业命题<span class="badge soft">了解即可</span></h4>
+          <p class="pnote">选了它，第一章就要围绕企业写；本届部分命题偏广告投流、与日常接触少。</p>
+        </div>
+      </div>
+      <div class="concl">2024–2025 命题结构：<strong>5 大类 · 140 个方向</strong>　|　热点集中在<strong>养老、健康、AI</strong></div>
+    </figure>
+  </article>
+</section>
+
+<section>
+  <div class="part-head"><span class="pnum">Part 3</span><h2 class="ptitle">数据与选题落地</h2></div>
+
+  <article class="mod">
+    <h3>数据的四个层级</h3>
+    <p>层级从下往上：越往下越贴近一手。我们做线下访谈、实地勘测公共场合，都算一手。</p>
+    <figure class="fig" data-visual-id="data-layer-pyramid" data-visual-title="市场调研数据的四个层级" data-visual-type="分层图" data-visual-relation="一手亲自接触可测真实动机；网络文本未经专业整合；官方数据已整合分析；商业研究报告因商业口径慎用" data-visual-source="第一手的是实地……还有神秘顾客……测每个人的真实动机……第二层是网络类型……第三层是官方权威公开数……第四层是商业研究报告慎用">
+      <div class="pyr">
+        <div class="pl l4"><span class="ln">四层</span><span><strong>商业研究报告</strong>——慎用：商业口径，易失客观</span></div>
+        <div class="pl l3"><span class="ln">三层</span><span>官方权威公开——已被整合、分析过</span></div>
+        <div class="pl l2"><span class="ln">二层</span><span>网络文本：点评、评论——个人实时反馈，未经专业整合</span></div>
+        <div class="pl l1"><span class="ln">一手</span><span>实地 · 实验 · 访谈 · 神秘顾客——亲自接触，测真实动机</span></div>
+      </div>
+      <figcaption>神秘顾客测得了真实动机，测不了市场规模、时间趋势与整体格局；问卷也只是一手里的格子。</figcaption>
+    </figure>
+  </article>
+
+  <article class="mod">
+    <h3>方法要跟选题匹配</h3>
+    <p>文档推荐的网络文本方法——电商评论、小红书、闲鱼——天然适配消费品：搜个产品名就是成千上万条真实评论。放到公共空间选题上就失灵："哪里有好座位"几乎没人发帖，竞品口碑也不像成熟电商品类那样能查全。数据收不上来，<strong>要么改选题，要么改方法</strong>——这直接引出了下面的小循环。</p>
+    <figure class="fig" data-visual-id="topic-method-fit" data-visual-title="网络文本方法与团队选题的适配" data-visual-type="适配对照图" data-visual-relation="电商评论等方法适配消费品选题，动辄万条；公共空间座位话题几乎无人发帖，数据难收，须改选题或改方法" data-visual-source="电商评论、小红书啊闲鱼啊……跟我们群里没啥关系……公共空间哪里有好的座位，好像没有人会问吧……这个数据还挺难收集的">
+      <div class="duo" data-grid>
+        <div class="panel">
+          <h4>消费品选题<span class="badge good">方法适配</span></h4>
+          <div class="mchips"><span>电商评论</span><span>小红书</span><span>闲鱼</span></div>
+          <p class="pnote">搜产品名即得成千上万条真实评论。</p>
+        </div>
+        <div class="panel">
+          <h4>公共空间选题<span class="badge bad">方法失灵</span></h4>
+          <p class="pnote">"哪里有好座位"几乎无人发帖；整个竞品口碑也无法像成熟电商品类那样查出来。</p>
+        </div>
+      </div>
+      <div class="concl">→ 要么改选题，要么改方法</div>
+    </figure>
+  </article>
+
+  <article class="mod">
+    <h3>先跑一圈小循环，题目不定死</h3>
+    <p><strong>选题先看数据好不好收集</strong>——这条共识决定了打法：一开始就定死选题，后面会撞上很多困难；先把流程跑通，才知道哪里好哪里坏。</p>
+    <figure class="fig" data-visual-id="small-loop-plan" data-visual-title="从最简单产品跑通调研流程" data-visual-type="流程示意图" data-visual-relation="选题不定死，先从牙膏等最简单产品经电商评论提取一手需求与痛点，跑通全流程后复盘优化，并配两小时超小 demo 练操作" data-visual-source="题目还没有定……从一个最简单的东西……某某品牌牙膏……淘宝上面搜一下牙膏打开评论就有真实的用户需求……把流程跑一圈才知道什么东西好什么东西不好">
+      <div class="flow">
+        <div class="fstep">选题、题目都不定死</div>
+        <div class="farr">↓</div>
+        <div class="fstep">从最简单的产品入手：某品牌牙膏（洗面奶、书包同理）</div>
+        <div class="farr">↓</div>
+        <div class="fstep">打开电商评论——一手用户需求与痛点直接到手</div>
+        <div class="farr">↓</div>
+        <div class="fstep">把调研全流程跑通一遍</div>
+        <div class="farr">↓</div>
+        <div class="fstep end">复盘哪好哪坏 → 再优化、再回看选题</div>
+      </div>
+    </figure>
+    <p class="sub">另配一个<strong>两小时能搞定的超小 demo</strong>，专门练操作流程。门槛从低到高：先易后难，能力上来再碰高门槛选题；数据可得性由一位组员继续核实。深技大这类"非消费性空间"的大学也进入候选——学校本身像公园、很多人来玩，周边人流可测。</p>
+  </article>
+
+  <article class="mod">
+    <h3>平台画像：读数据的另一个视角</h3>
+    <p>国外五个主流平台，各自对应国内一款产品、一种人群。采集网络数据时，可以借这套画像读整体趋势。</p>
+    <figure class="fig" data-visual-id="platform-persona-map" data-visual-title="中外平台人群画像对照" data-visual-type="对照图" data-visual-relation="LinkedIn≈Boss直聘、Facebook≈微信、Instagram≈小红书、TikTok≈抖音、YouTube≈B站，各平台人群画像完全不同" data-visual-source="LinkedIn就是相当于国内的boss直聘……Instagram相当于我们国内的小红书……TikTok是关于短视频……YouTube是B站长视频关于科普的">
+      <div class="table-wrap"><table class="ptable">
+        <thead><tr><th>平台</th><th>国内对应</th><th>人群与内容</th></tr></thead>
+        <tbody>
+          <tr><td>LinkedIn</td><td>Boss 直聘</td><td>职业、行业、求职</td></tr>
+          <tr><td>Facebook</td><td>微信 / 朋友圈</td><td>社区群组沟通</td></tr>
+          <tr><td>Instagram</td><td>小红书</td><td>种草、美学、视觉</td></tr>
+          <tr><td>TikTok</td><td>抖音</td><td>短视频，快节奏创意</td></tr>
+          <tr><td>YouTube</td><td>B 站</td><td>长视频，科普</td></tr>
+        </tbody>
+      </table></div>
+    </figure>
+  </article>
+
+  <article class="mod">
+    <h3>数据四类型与爬虫红线</h3>
+    <p>文档把数据来源分成四类：<strong>官方数据、爬虫数据、问卷访谈、实地考察</strong>。爬虫就是把一个平台的内容抓下来整理成新的东西——不必懂静态页、动态页、接口这些细节，但红线只有一条：<span class="risk">不要乱爬</span>。</p>
+    <p>三个坑要记：<strong>发言者不等于消费者</strong>，<strong>小红书用户不等于全体消费者</strong>，<strong>每个平台的画像完全不同</strong>（对照见上表）——按画像读人群，再下判断。</p>
+  </article>
+</section>
+
+<section>
+  <div class="part-head"><span class="pnum">Part 4</span><h2 class="ptitle">交付前的检查与红线</h2></div>
+
+  <article class="mod">
+    <h3>交叉验证：先要视角，不先啃数学</h3>
+    <p>例子里三路证据相互咬合：收入分布支撑、爬虫提及率在该收入段骤降、支付意愿中位数吻合——<strong>三方一致，可信度立刻不同</strong>。这张表几乎没有队伍做，一放上去专业度就拉开。数学不必先搞懂，有 AI 兜底；要的是交叉验证的视角。</p>
+    <figure class="fig" data-visual-id="cross-validation-demo" data-visual-title="交叉验证表：三路证据汇聚" data-visual-type="汇聚验证图" data-visual-relation="收入分布、爬虫提及率骤降与支付意愿中位数三路证据汇聚一致，几乎没有队伍做，专业度立刻拉开" data-visual-source="交叉验证表这张表几乎没有队伍做……收入分布支持……提及率和该收入段的骤降……支付意愿中位数吻合，三方一致">
+      <svg viewBox="0 0 360 330" role="img" aria-label="收入分布、爬虫提及率、支付意愿三路证据汇聚为三方一致">
+        <defs>
+          <marker id="cvArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)"/></marker>
+        </defs>
+        <rect x="16" y="18" width="188" height="46" rx="10" fill="var(--accent-soft)"/>
+        <text x="110" y="46" text-anchor="middle" font-size="13" fill="var(--text)">收入分布支撑</text>
+        <rect x="16" y="140" width="188" height="46" rx="10" fill="var(--accent-soft)"/>
+        <text x="110" y="160" text-anchor="middle" font-size="13" fill="var(--text)">爬虫提及率</text>
+        <text x="110" y="177" text-anchor="middle" font-size="11.5" fill="var(--muted)">该收入段骤降</text>
+        <rect x="16" y="262" width="188" height="46" rx="10" fill="var(--accent-soft)"/>
+        <text x="110" y="290" text-anchor="middle" font-size="13" fill="var(--text)">支付意愿中位数</text>
+        <path d="M204 41 C 252 54 264 102 274 134" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#cvArrow)"/>
+        <path d="M204 163 L 258 163" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#cvArrow)"/>
+        <path d="M204 285 C 252 272 264 224 274 192" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#cvArrow)"/>
+        <circle cx="308" cy="163" r="42" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+        <text x="308" y="160" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--secondary)">三方</text>
+        <text x="308" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--secondary)">一致</text>
+      </svg>
+    </figure>
+  </article>
+
+  <article class="mod">
+    <h3>选题检查项清单</h3>
+    <ul class="check">
+      <li><strong>决策问题</strong>——想清楚谁拿这个结果、做什么决定：给谁、做什么事。</li>
+      <li><strong>研究边界</strong>——人群、地域、时间、品类全部收紧，越小越好；配合小 demo 还能再小。</li>
+      <li><strong>设计与问卷</strong>——问题、假设、指标、问卷，自评都能做到。</li>
+      <li><strong>主动提局限</strong>——不等评委挑，自己先说。</li>
+      <li><strong>执行留痕</strong>——脚本、记录、使用说明缺一不可；<strong>专门建一个文件夹记 AI 使用情况</strong>：哪些自己想的、哪些 AI 出的，不然后期分不清。问 AI 正常，但要筛选、好中选优。</li>
+      <li><strong>样本剔除</strong>——无效/有效的剔除理由要有交代；属后续事项，先留视角。</li>
+      <li><strong>表述留余地</strong>——别写"吃透"这类绝对说法（家教反馈的教训），只能说"大概"。</li>
+      <li><strong>分析方法</strong>——因果 vs 相关、交叉对比；本周题目总结已发群里，知识点总结随后补发。结论与决策部分过读，没有问题。</li>
+    </ul>
+  </article>
+
+  <article class="mod">
+    <h3>报告三条红线</h3>
+    <ul class="redline">
+      <li><strong>不写校名、不写教师信息</strong>——报校名容易被读成"找关系、走后门"。</li>
+      <li><strong>查重率低于 20%</strong>。</li>
+      <li><strong>地图规范</strong>——台湾、香港等标注别出错（如引国家统计时把香港单列），<span class="risk">别踩政治错误</span>。</li>
+    </ul>
+  </article>
+
+  <article class="mod">
+    <h3>第 6 章认领：费曼学习法</h3>
+    <p>一位组员认领第 6 章讲解。方法不是先学一遍再讲，而是<strong>看一遍就讲明白——在讲的过程中自己学进去，同时讲给组员</strong>。"难怪老师对知识点掌握得那么牢固。"</p>
+    <figure class="fig" data-visual-id="feynman-method" data-visual-title="费曼学习法的讲中学循环" data-visual-type="步骤示意图" data-visual-relation="看一遍就讲明白，在讲的过程中自己学进去，同时讲给组员，循环往复而非先学后讲" data-visual-source="看一遍讲明白，就相当于你自己学习了……是你在你讲的过程中学进去了，然后同时也告诉我们">
+      <svg viewBox="0 0 340 230" role="img" aria-label="费曼学习法循环：看一遍、讲明白、讲中学进去">
+        <defs>
+          <marker id="fmArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="var(--accent)"/></marker>
+        </defs>
+        <path d="M 228 36 C 300 56 306 104 282 150" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#fmArrow)"/>
+        <path d="M 220 182 L 136 182" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#fmArrow)"/>
+        <path d="M 64 152 C 40 104 48 58 112 38" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#fmArrow)"/>
+        <rect x="115" y="14" width="110" height="40" rx="10" fill="var(--accent-soft)"/>
+        <text x="170" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">看一遍</text>
+        <rect x="224" y="156" width="104" height="52" rx="10" fill="var(--accent-soft)"/>
+        <text x="276" y="179" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">讲明白</text>
+        <text x="276" y="197" text-anchor="middle" font-size="11" fill="var(--muted)">讲给组员听</text>
+        <rect x="12" y="156" width="116" height="52" rx="10" fill="var(--accent-soft)"/>
+        <text x="70" y="179" text-anchor="middle" font-size="12.5" fill="var(--text)">讲的过程中</text>
+        <text x="70" y="197" text-anchor="middle" font-size="12.5" fill="var(--text)">自己学进去</text>
+        <text x="170" y="127" text-anchor="middle" font-size="12" fill="var(--muted)" letter-spacing="2">讲中学</text>
+      </svg>
+    </figure>
+  </article>
+</section>
+
+<section>
+  <div class="part-head"><span class="pnum">Part 5</span><h2 class="ptitle">选题的现实检验</h2></div>
+
+  <article class="mod">
+    <h3>AI 诊断泼的冷水</h3>
+    <p>过读文档《公共空间选题诊断与基础路线》第二章——19 条问题总览，把现有方案批得很实：</p>
+    <ul class="diag">
+      <li><strong>三个甲方等于没有甲方</strong>——需求方太多，等于没有。</li>
+      <li><strong>AI 系统太抢戏</strong>——评委根本不会看这个系统。</li>
+      <li>缺配额、缺对照、缺框架设计——刚提出，尚可补。</li>
+      <li><span class="risk">拍摄与街道许可未处理</span>——公共空间拍摄可能涉及侵权。</li>
+    </ul>
+    <p>团队补充担忧：项目公益属性强，商业资金支持存疑，最多可能只有政府愿意投。也有人担心方向"烂大街"，回应是：这个选题本就为标新立异——<strong>正因为没人这么想才难测，也才独特</strong>。结论没变：仍按小循环先跑，再回头处理这些问题。（讨论到"选题好难想"时，录音暂停。）</p>
+    <p class="insight"><span class="tag">观察</span>独特与难测是同一件事：少有人想的题，数据与方法都没有现成的路，得靠小循环自己趟。</p>
+  </article>
+</section>
+
+<section>
+  <div class="part-head"><span class="pnum">Part 6</span><h2 class="ptitle">场间闲聊</h2></div>
+
+  <article class="mod">
+    <h3>财富是时间，不是数字<span class="badge soft">闲聊</span></h3>
+    <p>抛出的观点：<strong>财富的本质不是数字，而是时间自由度</strong>——没有任何收入时，手上的现金能维持生活多久，钱就是时间。攒钱的目的也朴素：哪天什么都不想干了，不用讨好谁、不用工作，能躺平一阵。有钱人能躺平一辈子，因为他们不必拿劳动时间换生存。</p>
+    <figure class="fig" data-visual-id="wealth-time-flow" data-visual-title="买手机背后的时间交换链" data-visual-type="流程示意图" data-visual-relation="花一万三买新手机后现金流归零，失去跳槽与拒绝的权利，时间全给工作——消费等于用未来时间换当下物品" data-visual-source="我花这一万3买一个17 Pro Max……现金流为0了……我不能跳槽……时间都没了，全都用给工作了。所以消费的本质就是在拿时间去交换">
+      <div class="flow">
+        <div class="fstep">花 13,000 元买 iPhone 17 Pro Max</div>
+        <div class="farr">↓</div>
+        <div class="fstep">现金流归零</div>
+        <div class="farr">↓</div>
+        <div class="fstep">想跳槽不能跳，没有拒绝的权利</div>
+        <div class="farr">↓</div>
+        <div class="fstep">时间全部交给工作</div>
+        <div class="farr">↓</div>
+        <div class="fstep end">消费＝用未来的时间换当下的物品</div>
+      </div>
+      <figcaption>按例换算：生活费 3,000 元 ÷ 30 天 ＝ 100 元/天——今天花 100 元，约等于卖出自己一天。用途是提醒克制消费。</figcaption>
+    </figure>
+    <p class="sub">两种看法没有分出高下：一方认为买手机是"先消费了自己的时间，再消费财富"；另一方认为关键看为什么买、买什么、以及个人财富系统。延伸观点：每种消费都当投资、要有复利思维——上一趟泰国游花大钱体验极差，也算投资翻车的注脚。顺带聊到 AI 与科技发展会不会加剧寿命的"阶级化"：一人认为有钱人会更长寿（可能突破 100 岁），另一人指出若整体寿命都在涨就谈不上阶级化；没聊出结论。</p>
+  </article>
+</section>
+
+<article class="mod closing">
+  <span class="ctag">结语 · 文档原话</span>
+  <h3>评委到底喜欢什么</h3>
+  <p>评委喜欢<strong>诚实、闭环、有边界感</strong>的团队。可以没那么惊艳、可以不炫技、可以有局限、可以不体面，但一定要<strong>主动告诉他——要可信</strong>。</p>
+</article>
+
+</div>
+
+<template id="share-cover"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#f6f7fb"/>
+<rect x="96" y="386" width="320" height="56" rx="14" fill="#c7d2fe"/>
+<rect x="131" y="314" width="250" height="56" rx="14" fill="#a5b4fc"/>
+<rect x="166" y="242" width="180" height="56" rx="14" fill="#818cf8"/>
+<rect x="201" y="170" width="110" height="56" rx="14" fill="#4f46e5"/>
+<circle cx="256" cy="128" r="20" fill="#0e9488"/>
+<rect x="252" y="150" width="8" height="22" rx="4" fill="#0e9488"/>
+</svg></template>
+
+</body>
+</html>

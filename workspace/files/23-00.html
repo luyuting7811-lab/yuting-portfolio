@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="content-status" content="substantive">
+<title>定题奶茶：一场选题取舍的复盘</title>
+<meta name="artifact-kind" content="doc">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light dark}
+:root{
+  --page-bg:#f6f7fb;
+  --card-bg:#ffffff;
+  --text:#1c2030;
+  --muted:#5b6172;
+  --accent:#4f55e5;
+  --accent-soft:#eceefe;
+  --accent-line:#c9cdfa;
+  --on-accent:#ffffff;
+  --secondary:#0f9d84;
+  --secondary-soft:#dff3ee;
+  --warn:#a16207;
+  --warn-soft:#fbeeda;
+  --danger:#cf3f3f;
+  --danger-soft:#fdeaea;
+  --border:#e2e5ee;
+  --hover:#f3f4fb;
+  --radius:16px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --page-bg:#111319;
+    --card-bg:#181b24;
+    --text:#e8eaf1;
+    --muted:#9aa1b4;
+    --accent:#8b90ff;
+    --accent-soft:#24284a;
+    --accent-line:#3d427a;
+    --on-accent:#15172e;
+    --secondary:#4fd0b4;
+    --secondary-soft:#15312b;
+    --warn:#f0b452;
+    --warn-soft:#33280f;
+    --danger:#ff8078;
+    --danger-soft:#3a1d1c;
+    --border:#2c3140;
+    --hover:#20243a;
+  }
+}
+html,body{background-color:var(--page-bg)}
+body{font-family:var(--font);color:var(--text);line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 72px}
+.hero{padding:50px 0 4px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.hero h1{font-size:clamp(25px,5.6vw,36px);line-height:1.28;margin:12px 0 10px;font-weight:800;letter-spacing:.01em}
+.hl{color:var(--accent)}
+.lede{color:var(--muted);font-size:15px;max-width:36em}
+.part{margin-top:44px}
+.part-head{margin-bottom:14px}
+.pline{display:flex;align-items:center;gap:10px}
+.pnum{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent)}
+.pbar{flex:1;height:1px;background:var(--border)}
+.part-head h2{font-size:20px;font-weight:800;margin-top:6px}
+.part-sub{color:var(--muted);font-size:13px;margin-top:2px}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(28,32,48,.04)}
+@media(min-width:640px){.card{padding:30px 32px;margin-bottom:18px;box-shadow:0 1px 3px rgba(28,32,48,.05)}}
+@media (prefers-reduced-motion:no-preference){.card{animation:fadeUp .5s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+.card h3{font-size:17.5px;font-weight:750;margin-bottom:8px}
+.card p{margin:6px 0}
+strong{font-weight:700}
+.fig{margin-top:16px;background:var(--page-bg);border:1px solid var(--border);border-radius:12px;padding:18px 16px}
+@media(min-width:640px){.fig{padding:20px 22px}}
+.fig-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+.ruler-main{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.rnode{flex:1;min-width:128px;background:var(--card-bg);border:1.5px solid var(--accent-line);border-radius:12px;padding:12px 12px;text-align:center}
+.rnode b{display:block;font-size:14.5px;font-weight:750}
+.rnode small{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.5}
+.rnode.mid{border-color:var(--accent);background:var(--accent-soft)}
+.rarrow{align-self:center;color:var(--accent);font-weight:800;font-size:18px}
+@media(max-width:560px){.ruler-main{flex-direction:column}.rarrow{transform:rotate(90deg)}}
+.ruler-side{margin-top:12px;display:grid;gap:8px}
+.rside{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);padding:9px 12px;border-radius:10px;background:var(--card-bg);border:1px solid var(--border);line-height:1.55}
+.rside b{color:var(--text);font-weight:700;white-space:nowrap}
+.rside span{flex:1}
+.rside.ex b{color:var(--danger)}
+.rside .x{color:var(--danger);font-weight:800}
+.rside.note b{color:var(--secondary)}
+.kan-item{margin-top:14px}
+.kan-item:first-of-type{margin-top:4px}
+.kt{font-size:14.5px;font-weight:750;margin:16px 0 4px;display:flex;align-items:center;gap:8px}
+.kan-item:first-of-type .kt{margin-top:8px}
+.knum{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.clash{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.clash-col{border-radius:12px;padding:12px 12px;text-align:center}
+.clash-col small{display:block;font-size:11.5px;opacity:.75;letter-spacing:.06em;margin-bottom:3px}
+.clash-col strong{font-size:14px;line-height:1.5;display:block}
+.clash-col.a{background:var(--warn-soft);color:var(--warn)}
+.clash-col.b{background:var(--accent-soft);color:var(--accent)}
+.clash-vs{align-self:center;font-size:12px;font-weight:800;color:var(--danger);letter-spacing:.1em}
+.causal{margin-top:4px}
+.causal-row{display:flex;align-items:center;gap:6px}
+.cnode{flex:0 0 auto;min-width:72px;text-align:center;font-weight:800;font-size:15px;padding:14px 10px;border-radius:12px}
+.cnode.n1{background:var(--accent-soft);color:var(--accent)}
+.cnode.n2{background:var(--secondary-soft);color:var(--secondary)}
+.cflow{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px;padding:0 4px}
+.cl{display:flex;flex-direction:column;gap:3px}
+.cl span{font-size:11.5px;line-height:1.45}
+.cl.fwd span{color:var(--accent)}
+.cl.back span{color:var(--danger);text-align:right}
+.cl .bar{display:block;height:2.5px;border-radius:2px;position:relative}
+.cl.fwd .bar{background:var(--accent)}
+.cl.fwd .bar::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:7px solid var(--accent);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.cl.back .bar{background:var(--danger)}
+.cl.back .bar::before{content:"";position:absolute;left:-2px;top:50%;transform:translateY(-50%);border-right:7px solid var(--danger);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.conf{margin-top:14px;border:1.5px dashed var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12.5px}
+.conf b{color:var(--muted);font-weight:600}
+.conf span{background:var(--card-bg);border:1px solid var(--border);border-radius:99px;padding:3px 10px;font-size:12px}
+.funnel{list-style:none;margin-top:8px}
+.funnel li{position:relative;padding:0 0 20px 42px}
+.funnel li::before{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:var(--border)}
+.funnel li:last-child{padding-bottom:0}
+.funnel li:last-child::before{display:none}
+.fnum{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.funnel li.final .fnum{background:var(--accent);color:var(--on-accent)}
+.funnel h4{font-size:14.5px;font-weight:750;padding-top:5px}
+.funnel p{font-size:13px;color:var(--muted);margin-top:3px}
+.fdrop{display:inline-block;margin-top:8px;font-size:12px;font-weight:650;color:var(--danger);background:var(--danger-soft);border-radius:99px;padding:3px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.chip{font-family:inherit;font-size:12.5px;font-weight:650;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card-bg);color:var(--muted);cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--accent-line)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mhead{display:none;grid-template-columns:84px 1fr 240px;gap:14px;padding:0 14px 8px;font-size:11.5px;color:var(--muted);letter-spacing:.05em;font-weight:650}
+.mhead span:last-child{text-align:right}
+@media(min-width:680px){.mhead{display:grid}}
+.mrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name dims" "q q";gap:4px 10px;padding:13px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;background:var(--card-bg);transition:background .15s}
+.mrow:last-child{margin-bottom:0}
+@media(min-width:680px){.mrow{grid-template-columns:84px 1fr 240px;grid-template-areas:"name q dims";align-items:center;gap:14px}.mrow:hover{background:var(--hover)}}
+.mname{grid-area:name;font-weight:800;font-size:15px}
+.mdims{grid-area:dims;display:flex;gap:6px;flex-wrap:wrap}
+@media(min-width:680px){.mdims{justify-content:flex-end}}
+.mq{grid-area:q;font-size:13.5px;color:var(--muted);line-height:1.6}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;transition:opacity .15s,box-shadow .15s}
+.badge i{font-style:normal;font-weight:550;opacity:.62}
+.badge.easy{background:var(--secondary-soft);color:var(--secondary)}
+.badge.mid{background:var(--warn-soft);color:var(--warn)}
+.badge.hi{background:var(--accent-soft);color:var(--accent)}
+.badge.na{border:1px dashed var(--border);color:var(--muted);background:transparent}
+.matrix[data-focus] .badge{opacity:.22}
+.matrix[data-focus="crawl"] .badge[data-dim="crawl"],
+.matrix[data-focus="survey"] .badge[data-dim="survey"],
+.matrix[data-focus="space"] .badge[data-dim="space"]{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.mnote{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.65}
+.mnote + .mnote{margin-top:6px}
+.park{display:grid;gap:10px;margin-top:10px}
+.park-item{border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;background:var(--page-bg)}
+.park-status{flex:0 0 auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;margin-top:3px;white-space:nowrap}
+.park-status.later{background:var(--accent-soft);color:var(--accent)}
+.park-status.hold{background:var(--card-bg);border:1px solid var(--border);color:var(--muted)}
+.park-body b{display:block;font-size:14.5px;font-weight:750}
+.park-body p{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.65}
+.verdict{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.vtag{flex:0 0 auto;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:800;padding:4px 12px;border-radius:99px;letter-spacing:.08em}
+.vbody b{font-size:17px;font-weight:800;display:block;line-height:1.4}
+.vbody span{font-size:12.5px;color:var(--muted)}
+.insight{margin-top:16px;background:var(--page-bg);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.insight strong{color:var(--text)}
+.itag{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);margin-bottom:4px}
+.tl{display:grid;margin-top:6px}
+.tl-item{position:relative;padding:0 0 22px 34px}
+.tl-item::before{content:"";position:absolute;left:8px;top:18px;bottom:-2px;width:2px;background:var(--border)}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item:last-child::before{display:none}
+.tl-dot{position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--card-bg);border:2.5px solid var(--accent)}
+.tl-item.now .tl-dot{background:var(--accent)}
+.tl-item h4{font-size:14.5px;font-weight:750}
+.tl-item.key h4{color:var(--accent)}
+.tl-item p{font-size:13px;color:var(--muted)}
+@media(min-width:640px){
+  .tl{grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .tl-item{padding:16px 14px 0 0;border-top:2.5px solid var(--border)}
+  .tl-item::before{display:none}
+  .tl-dot{top:-10px;left:0}
+}
+.todo{margin-top:16px;display:flex;gap:10px;align-items:flex-start;background:var(--secondary-soft);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.65}
+.todo .tk{flex:0 0 auto;width:18px;height:18px;border:2px solid var(--secondary);border-radius:6px;margin-top:4px}
+.todo b{color:var(--secondary)}
+.todo p{margin:0}
+</style>
+<style id="recording-agent-mobile-safety">
+/* Component-name-agnostic mobile safety net.
+   Structural guarantees are expressed against CSS Grid/Flex behaviour and
+   generic attribute hooks rather than a fixed class vocabulary, so generating
+   models may invent component names freely for any recording type. */
+*, *::before, *::after { box-sizing: border-box; }
+html { width: 100%; min-width: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { width: 100%; min-width: 0; margin: 0; overflow-wrap: break-word; }
+main, header, footer, nav, section, article, aside, figure, div, ul, ol, li, dl, dd, details { min-width: 0; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+pre, code, kbd, samp { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+h1, h2, h3, h4, h5, h6, p, li, td, th, dt, dd, blockquote, figcaption { overflow-wrap: anywhere; }
+input, textarea, select, button { max-width: 100%; font: inherit; }
+/* Any table gets a scroll container by intent or by generic hook. */
+.table-scroll, .table-wrap, .matrix-wrap, [data-table-scroll], [data-scroll-x] {
+  max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.table-scroll > table, .table-wrap > table, .matrix-wrap > table,
+[data-table-scroll] > table, [data-scroll-x] > table { margin: 0; }
+/* Numbered step rows: keep body copy out of the counter track. */
+.step-item, [data-step-item] { grid-template-columns: 32px minmax(0, 1fr) !important; }
+.step-item::before, [data-step-item]::before { grid-column: 1 !important; grid-row: 1 !important; }
+.step-item > :empty, [data-step-item] > :empty { display: none !important; }
+.step-item > *, [data-step-item] > * { grid-column: 2 !important; min-width: 0 !important; }
+.data-value, .metric-value, [data-value] { max-width: 100%; font-variant-numeric: tabular-nums; }
+/* A single surviving child of ANY grid spans the full row. Applied to every
+   element that declares a grid, so unknown component names are covered too. */
+[class*="grid"] > :only-child,
+[class*="board"] > :only-child,
+[class*="cluster"] > :only-child,
+[class*="row"] > :only-child,
+[class*="split"] > :only-child,
+[class*="cols"] > :only-child,
+[class*="columns"] > :only-child,
+[class*="layout"] > :only-child,
+[class*="panel"] > :only-child,
+[data-grid] > :only-child,
+[data-cols] > :only-child {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+@media (max-width: 600px) {
+  body { font-size: 14.5px !important; line-height: 1.62 !important; }
+  :where(body > main, body > .report-shell, body > .report, body > .container, body > [data-shell]) {
+    width: calc(100% - 40px) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+  h1 { font-size: 29px !important; line-height: 1.22 !important; letter-spacing: 0 !important; }
+  h2 { font-size: 22px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+  h3 { font-size: 16px !important; line-height: 1.42 !important; letter-spacing: 0 !important; }
+  /* Generic collapse: every multi-column grid becomes single column unless it
+     explicitly opts into staying paired (data-keep-columns) or is a table. */
+  [class*="grid"]:not([data-keep-columns]),
+  [class*="board"]:not([data-keep-columns]),
+  [class*="split"]:not([data-keep-columns]),
+  [class*="cols"]:not([data-keep-columns]),
+  [class*="columns"]:not([data-keep-columns]),
+  [class*="layout"]:not([data-keep-columns]),
+  [data-grid]:not([data-keep-columns]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  /* Compact numeric clusters may stay two-up, but a trailing odd card must
+     span both columns so no empty half-row is left on narrow screens. */
+  [data-keep-columns] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [data-keep-columns] > :last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  [data-span-all], [data-value-kind="formula"], [data-value-kind="range"] { grid-column: 1 / -1 !important; }
+  /* Horizontal flows become vertical. */
+  [class*="flow"], [class*="chain"], [class*="timeline"] { flex-direction: column !important; }
+  [class*="arrow"] { transform: rotate(90deg); min-height: 16px !important; }
+  table { font-size: 12.5px; }
+  th, td { padding: 9px 8px !important; }
+  nav { max-width: 100%; }
+  nav[data-scrollable] { overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  button, summary, [role="button"] { min-width: 44px; min-height: 44px; }
+  nav a { display: inline-flex; min-width: 44px; min-height: 44px; padding: 6px 10px !important; align-items: center; justify-content: center; font-size: 12.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+<style id="recording-agent-first-viewport-safety">
+body > :first-child { margin-top: 0 !important; }
+:where(body, body > main, [class*="shell"], [class*="container"]) > :where(
+  [class*="hero"], [class*="cover"], [data-hero]
+):first-child {
+  min-height: auto !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  padding-top: min(40px, 8vw) !important;
+}
+@media (max-width: 600px) {
+  :where(body, body > main, [class*="shell"], [class*="container"]) > :where(
+    [class*="hero"], [class*="cover"], [data-hero]
+  ):first-child { padding-top: 20px !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">正大杯市场调查大赛 · 选题讨论纪要</p>
+    <h1>定题<span class="hl">奶茶</span>：一场选题取舍的复盘</h1>
+    <p class="lede">公益旧题出局，六个候选过堂，先定奶茶练手——这场讨论立起了一把"好选题"的标尺。</p>
+  </header>
+
+  <section class="part">
+    <div class="part-head">
+      <div class="pline"><span class="pnum">PART 01</span><span class="pbar"></span></div>
+      <h2>旧题出局</h2>
+      <p class="part-sub">好选题长什么样先说清，旧题逐条对不上。</p>
+    </div>
+
+    <article class="card">
+      <h3>先立标尺：唯一甲方与决策问题</h3>
+      <p>动手筛题前，先把好选题的样子说定：面向<strong>唯一决策者</strong>的一个<strong>决策问题</strong>，并给出解决方法——决策者自带上下文，判断才有依据。</p>
+      <figure class="fig" data-visual-id="topic-structure" data-visual-title="合格选题：唯一甲方与决策问题" data-visual-type="关系示意图" data-visual-relation="唯一决策者面向一个决策问题并期待解决方法；对照组仅辅助判断，B端与平台赞助被排除" data-visual-source="只需要一个决策者就OK了；对照组不作为第二个甲方；B端本身是赞助，不构成决策问题">
+        <div class="ruler-main">
+          <div class="rnode"><b>唯一决策者</b><small>唯一甲方 · 自带上下文</small></div>
+          <span class="rarrow">→</span>
+          <div class="rnode mid"><b>一个决策问题</b><small>决策者上下文里就有的问题</small></div>
+          <span class="rarrow">→</span>
+          <div class="rnode"><b>解决方法</b><small>给方案，不止描述现象</small></div>
+        </div>
+        <div class="ruler-side">
+          <div class="rside"><b>对照组</b><span>只作辅助判断的参照，不当第二个甲方</span></div>
+          <div class="rside ex"><span class="x">✕</span><b>B 端 / 平台赞助</b><span>本身是赞助，不构成决策问题，不作选题对象</span></div>
+          <div class="rside note"><b>数据可得</b><span>评委中有政府统计专家，数据可得性要单独过关</span></div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="card">
+      <h3>旧题"遮阴与停留"倒在三道坎</h3>
+      <div class="kan-item">
+        <h4 class="kt"><span class="knum">1</span>商业落地难</h4>
+        <p>题目本身是公共环境的改善，<strong>公益性强、非消费性</strong>，跟商科竞赛要的<strong>商业落地</strong>对不上。</p>
+        <figure class="fig" data-visual-id="landing-tension" data-visual-title="旧题属性与竞赛要求难调和" data-visual-type="对照示意" data-visual-relation="公益性强、非消费性的旧选题与商科竞赛的商业落地要求冲突，物业与政府之外缺埋单方" data-visual-source="毕竟是商科类的竞赛…要商业落地…公益性很强…本来就是非消费性的；物业也没钱，要么就是政府">
+          <div class="clash" data-grid>
+            <div class="clash-col a"><small>选题本身</small><strong>公益性强 · 非消费性</strong></div>
+            <div class="clash-vs">对不上</div>
+            <div class="clash-col b"><small>竞赛要求</small><strong>商业落地</strong></div>
+          </div>
+          <p class="fig-note">谁买单？物业没钱，只能指望政府——落地路径没打通。</p>
+        </figure>
+      </div>
+      <div class="kan-item">
+        <h4 class="kt"><span class="knum">2</span>因果识别难</h4>
+        <p>评委式追问被预演了一遍：<strong>"怎么证明遮阴导致停留，而不是人多所以加遮阴？"</strong></p>
+        <figure class="fig" data-visual-id="causality-loop" data-visual-title="遮阴与停留的因果识别难" data-visual-type="因果示意图" data-visual-relation="遮阴导致停留遭遇人多所以加遮阴的反向解释，并混杂座椅、垃圾、高度与材质等因素" data-visual-source="你是怎么证明遮阴导致停留而不是人多所以加遮阴；椅子太烂、垃圾、太矮…因素很多">
+          <div class="causal">
+            <div class="causal-row">
+              <div class="cnode n1">遮阴</div>
+              <div class="cflow">
+                <div class="cl fwd"><span>我方解释：太晒太累，只能站进荫里</span><i class="bar"></i></div>
+                <div class="cl back"><i class="bar"></i><span>反向解释：人多，所以才加的遮阴</span></div>
+              </div>
+              <div class="cnode n2">停留</div>
+            </div>
+            <div class="conf"><b>混杂因素</b><span>座椅太烂</span><span>垃圾没人清</span><span>太矮</span><span>材质不喜欢</span></div>
+          </div>
+          <p class="fig-note">单点观察分不开两个方向的解释，因素一多更难剥离。</p>
+        </figure>
+      </div>
+      <div class="kan-item">
+        <h4 class="kt"><span class="knum">3</span>属性错位</h4>
+        <p>讨论里的自我诊断：方案写得"特别专业、特别政府"，是<strong>社会性研究</strong>，不是市场调查——而这个比赛，全称就是<strong>市场调查大赛</strong>。</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="part">
+    <div class="part-head">
+      <div class="pline"><span class="pnum">PART 02</span><span class="pbar"></span></div>
+      <h2>筛出新题</h2>
+      <p class="part-sub">从身边消费出发，挑能爬、有悬念的商品。</p>
+    </div>
+
+    <article class="card">
+      <h3>从身边消费筛到六个候选</h3>
+      <figure class="fig" data-visual-id="product-search-funnel" data-visual-title="从身边消费到六个候选的筛选路径" data-visual-type="筛选流程图" data-visual-relation="AI消费倾向因缺具体商品搁置，转向痛点商品提名并问AI，参考历届获奖，收敛为六个候选发群投票" data-visual-source="从身边做起…搞一个商品…你先提提3个…6个选一个…投个票；尽量找一个能爬平台数据的">
+        <ol class="funnel">
+          <li>
+            <span class="fnum">1</span>
+            <h4>盘点身边消费</h4>
+            <p>先看四人共同的消费：AI 订阅从高级会员、低级会员、免费版到未订阅，梯度刚好排开，本想组内做个倾向分析。</p>
+            <span class="fdrop">搁置：缺一个具体商品，落不成题</span>
+          </li>
+          <li>
+            <span class="fnum">2</span>
+            <h4>转向商品题，提名 + 问 AI</h4>
+            <p>标准是"大家都有了解、又有痛点"，先每人提 3 个；再让 AI 出主意，一口气回了五个候选。</p>
+          </li>
+          <li>
+            <span class="fnum">3</span>
+            <h4>对照历届获奖风向</h4>
+            <p>Labubu 那道获奖题押中<strong>情绪价值经济</strong>：年轻人钱不多，79 元买一份情绪抚慰，谷子、吧唧、卡牌同属一类；另有"国补"研究获奖。</p>
+          </li>
+          <li class="final">
+            <span class="fnum">4</span>
+            <h4>六个候选发群投票</h4>
+            <p>投票前加一条硬约束：尽量选<strong>能爬平台数据</strong>的题。</p>
+          </li>
+        </ol>
+      </figure>
+    </article>
+
+    <article class="card">
+      <h3>五个候选摆上桌：悬念与难易</h3>
+      <p>六个候选发进群里投票，逐一点名评估的是五个。每题的"核心悬念"决定研究什么，三项难度决定做起来累不累——点按钮可聚焦单个维度。</p>
+      <figure class="fig" data-visual-id="candidate-matrix" data-visual-title="五个候选商品的核心悬念与三维难度" data-visual-type="对照矩阵" data-visual-relation="五个候选的核心悬念对照爬数据、问卷设计、研究空间三维难度，支撑挑能爬又有挑战的题" data-visual-source="奶茶、防晒霜、零食…那6个选一个…投个票；奶茶防晒霜跟瓶装量（研究空间）是很高">
+        <div class="chips" id="dimChips">
+          <button class="chip active" data-focus="">全部</button>
+          <button class="chip" data-focus="crawl">比爬取</button>
+          <button class="chip" data-focus="survey">比问卷</button>
+          <button class="chip" data-focus="space">比研究空间</button>
+        </div>
+        <div class="matrix" id="candMatrix">
+          <div class="mhead" aria-hidden="true" data-grid><span>候选</span><span>核心悬念</span><span>爬取 · 问卷 · 研究空间</span></div>
+          <div class="mrow" data-grid>
+            <div class="mname">奶茶</div>
+            <div class="mdims">
+              <span class="badge easy" data-dim="crawl"><i>爬取</i>易</span>
+              <span class="badge easy" data-dim="survey"><i>问卷</i>易</span>
+              <span class="badge hi" data-dim="space"><i>空间</i>高</span>
+            </div>
+            <div class="mq">为饮料买单，还是为品牌与情绪买单——各品牌联名正当时</div>
+          </div>
+          <div class="mrow" data-grid>
+            <div class="mname">防晒霜</div>
+            <div class="mdims">
+              <span class="badge mid" data-dim="crawl"><i>爬取</i>中</span>
+              <span class="badge mid" data-dim="survey"><i>问卷</i>中</span>
+              <span class="badge hi" data-dim="space"><i>空间</i>高</span>
+            </div>
+            <div class="mq">为防晒效果，还是为"涂了心安"买单；"新西兰、法国深层矿层"式成分宣传敢不敢信</div>
+          </div>
+          <div class="mrow" data-grid>
+            <div class="mname">零食</div>
+            <div class="mdims">
+              <span class="badge easy" data-dim="crawl"><i>爬取</i>易</span>
+              <span class="badge easy" data-dim="survey"><i>问卷</i>易</span>
+              <span class="badge mid" data-dim="space"><i>空间</i>中</span>
+            </div>
+            <div class="mq">为什么为包装、联名、限定款付溢价——量贩店（好想来等）改规格制造"划算感"</div>
+          </div>
+          <div class="mrow" data-grid>
+            <div class="mname">运动鞋</div>
+            <div class="mdims">
+              <span class="badge mid" data-dim="crawl"><i>爬取</i>中</span>
+              <span class="badge mid" data-dim="survey"><i>问卷</i>中</span>
+              <span class="badge na" data-dim="space"><i>空间</i>未评</span>
+            </div>
+            <div class="mq">为什么为品牌付高额溢价，买的是身份认同——热门款（如昂跑）正品难求</div>
+          </div>
+          <div class="mrow" data-grid>
+            <div class="mname">瓶装饮料</div>
+            <div class="mdims">
+              <span class="badge easy" data-dim="crawl"><i>爬取</i>易</span>
+              <span class="badge easy" data-dim="survey"><i>问卷</i>易</span>
+              <span class="badge hi" data-dim="space"><i>空间</i>高</span>
+            </div>
+            <div class="mq">相似饮料里为何锁死一个牌子——可乐锁百事/可口，茉莉绿茶锁统一/康师傅</div>
+          </div>
+        </div>
+        <p class="mnote">防晒霜、运动鞋的用户群有明显<strong>性别倾向</strong>，爬取和问卷都得分人群做，锻炼价值更高；团队总的倾向是挑<strong>能爬平台数据、又有挑战</strong>的题。</p>
+        <p class="mnote">历届获奖的 Labubu 题押中"情绪价值经济"——奶茶、零食的悬念与这条线同源。</p>
+      </figure>
+    </article>
+
+    <article class="card">
+      <h3>提了但先放下的方向</h3>
+      <div class="park">
+        <div class="park-item">
+          <span class="park-status later">留作后续</span>
+          <div class="park-body"><b>男性悦己消费 + 一串网络梗理论</b><p>本质是自我提升，偏社会性研究，"对我们能力来说太难"——先把奶茶跑起来，这些"后面可以搞一搞"。</p></div>
+        </div>
+        <div class="park-item">
+          <span class="park-status hold">搁置</span>
+          <div class="park-body"><b>宠物经济</b><p>有人已经心动，但组内两人不养猫。痛点倒是真的：托运飞机约四五千、汽运更贵，找人代喂一天 20 元。</p></div>
+        </div>
+        <div class="park-item">
+          <span class="park-status hold">搁置</span>
+          <div class="park-body"><b>AI 消费倾向</b><p>四人订阅梯度分明，但市场里缺一个具体商品，落不成题。</p></div>
+        </div>
+        <div class="park-item">
+          <span class="park-status hold">仅记录</span>
+          <div class="park-body"><b>网咖复兴</b><p>网吧从纯打电脑转向管家服务、特调奶茶，是被注意到的现象，还没长成选题。</p></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="part">
+    <div class="part-head">
+      <div class="pline"><span class="pnum">PART 03</span><span class="pbar"></span></div>
+      <h2>定题与节奏</h2>
+      <p class="part-sub">奶茶先练手，17 号答题后再定大方向。</p>
+    </div>
+
+    <article class="card">
+      <h3>先做奶茶：练手优先</h3>
+      <div class="verdict">
+        <span class="vtag">定题</span>
+        <div class="vbody"><b>奶茶</b><span>品牌溢价 × 社交传播 × 情绪消费</span></div>
+      </div>
+      <p>梗理论那批"对我们能力来说太难"，先落定奶茶：悬念清楚、研究空间不缺，数据也落得了地——<strong>小红书搜品牌名</strong>，相关笔记成堆，相对好爬。已有人做过类似问卷，正合适当<strong>练手 demo</strong>，其余候选和理论题留作后面"可以搞一搞"。</p>
+      <aside class="insight">
+        <span class="itag">一条观察</span>
+        这轮取舍反复用两把尺：<strong>有没有人买单</strong>（市场调查，不是社会性研究）、<strong>团队能不能做</strong>（数据爬得到、问卷答得出）。公益旧题、梗理论和宠物经济都倒在至少一把尺下，奶茶两把都过。
+      </aside>
+    </article>
+
+    <article class="card">
+      <h3>到 17 号：先过答题，再定大方向</h3>
+      <figure class="fig" data-visual-id="prep-timeline" data-visual-title="备赛节奏：先过答题再定方向" data-visual-type="时间线" data-visual-relation="奶茶小demo与真题、知识点练到17号答题日，四人全部通过后再定大方向做大项目" data-visual-source="搞一个小demo…搞到17号…答题那天你们四个人都通过之后…再定方向">
+        <div class="tl" data-grid>
+          <div class="tl-item now"><span class="tl-dot"></span><div><h4>现在</h4><p>奶茶小 demo + 练真题 + 补基础知识点</p></div></div>
+          <div class="tl-item key"><span class="tl-dot"></span><div><h4>17 号 · 答题日</h4><p>四人都通过，这个阶段才算完成</p></div></div>
+          <div class="tl-item"><span class="tl-dot"></span><div><h4>通过之后</h4><p>大家都成熟了，再定方向、做大项目</p></div></div>
+        </div>
+      </figure>
+      <div class="todo"><span class="tk"></span><p><b>资料待办：</b>请人整理最近三年正大杯国奖三等奖以上的项目，作为后续定方向的参考。</p></div>
+    </article>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('#dimChips .chip');
+  var m=document.getElementById('candMatrix');
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      ch.classList.add('active');
+      var f=ch.getAttribute('data-focus');
+      if(f){m.setAttribute('data-focus',f);}else{m.removeAttribute('data-focus');}
+    });
+  });
+})();
+</script>
+
+<template id="share-cover"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#f6f7fb"/><circle cx="256" cy="272" r="168" fill="#eceefe"/><path d="M196 152 L316 152 L302 380 Q300 400 280 400 L232 400 Q212 400 210 380 Z" fill="#ffffff" stroke="#4f55e5" stroke-width="10" stroke-linejoin="round"/><path d="M207 244 L305 244 L302 380 Q300 400 280 400 L232 400 Q212 400 210 380 Z" fill="#4f55e5" opacity="0.16"/><rect x="266" y="72" width="18" height="92" rx="8" transform="rotate(18 275 118)" fill="#0f9d84"/><rect x="184" y="128" width="144" height="26" rx="13" fill="#4f55e5"/><circle cx="236" cy="376" r="11" fill="#1c2030"/><circle cx="263" cy="382" r="11" fill="#1c2030"/><circle cx="286" cy="372" r="10" fill="#1c2030"/><circle cx="330" cy="150" r="34" fill="#0f9d84" stroke="#f6f7fb" stroke-width="8"/><path d="M314 150 L326 162 L348 138" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
+</body>
+</html>

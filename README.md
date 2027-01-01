@@ -16,17 +16,23 @@
 | [快拿快递](https://luyuting7811-lab.github.io/yuting-portfolio/#p01) | 产品设计 | 把取件码、商品、确认取件和路线放进单手操作流程。 | [pickup/](./pickup/) |
 | [云栖](https://luyuting7811-lab.github.io/yuting-portfolio/#p03) | 产品设计 | 用七个场景记录作息、学习、家教与日常精力。 | [yunqi/](./yunqi/) |
 | [王牌灵感局](https://luyuting7811-lab.github.io/yuting-portfolio/#p02) | 产品设计 | 用日常用语检索 1,024 张提示词，支持抽取、改写与收藏。 | [ace-deck/](./ace-deck/) |
-| [菜鸟驿站](https://luyuting7811-lab.github.io/yuting-portfolio/#p16) | 品牌策划 | 从校园取件的具体困扰出发，展开品牌故事与社媒排期。 | [cainiao/](./cainiao/) |
-| [GreenAxis](https://luyuting7811-lab.github.io/yuting-portfolio/#p12) | 品牌策划 | 比较五个欧洲市场的受众、投放节奏与 LinkedIn 内容规划。 | [greenaxis/](./greenaxis/) |
-| [AutoBots × APEX](https://luyuting7811-lab.github.io/yuting-portfolio/#p27) | 品牌策划 | 把无人车队的视觉语言延伸到海报、工牌与赛事提案。 | [autobots/](./autobots/) |
 | [SHEIN O1](https://luyuting7811-lab.github.io/yuting-portfolio/#p24) | 海外数字营销 | 用合成样本解释新品上架时错拒与误放的取舍。 | [shein-o1/](./shein-o1/) |
+| [Little Loop Atelier](https://luyuting7811-lab.github.io/yuting-portfolio/#p18) | 海外数字营销 | 对照火焰线碗的两套场景，查看五款亲子钩织 PDF 的商品页与制作步骤。 | [little-loop/](./little-loop/) |
 | [金融 Agent](https://luyuting7811-lab.github.io/yuting-portfolio/#p22) | 海外数字营销 | 比较两年营收，用主动注入错误的方式演示校验。 | [finance-agent/](./finance-agent/) |
 | [Enjoypowers](https://luyuting7811-lab.github.io/yuting-portfolio/#p14) | 海外数字营销 | 用术语定位浏览工业电力设备的英文技术稿。 | [enjoypowers/](./enjoypowers/) |
 | [工业节能](https://luyuting7811-lab.github.io/yuting-portfolio/#p15) | 海外数字营销 | 通过参数可调的漏气损失估算器引出英文节能专题。 | [industrial-energy/](./industrial-energy/) |
 | [SUNJOY](https://luyuting7811-lab.github.io/yuting-portfolio/#p13) | 海外数字营销 | 对照三篇 SUNJOY 双语原文，追踪选题、段落结构和锚文本的安排。 | [sunjoy/](./sunjoy/) |
-| [Little Loop Atelier](https://luyuting7811-lab.github.io/yuting-portfolio/#p18) | 视觉影像 | 对照火焰线碗的两套场景，查看五款亲子钩织 PDF 的商品页与制作步骤。 | [little-loop/](./little-loop/) |
+| [菜鸟驿站](https://luyuting7811-lab.github.io/yuting-portfolio/#p16) | 品牌策划 | 从校园取件的具体困扰出发，展开品牌故事与社媒排期。 | [cainiao/](./cainiao/) |
+| [GreenAxis](https://luyuting7811-lab.github.io/yuting-portfolio/#p12) | 品牌策划 | 比较五个欧洲市场的受众、投放节奏与 LinkedIn 内容规划。 | [greenaxis/](./greenaxis/) |
+| [AutoBots × APEX](https://luyuting7811-lab.github.io/yuting-portfolio/#p27) | 品牌策划 | 把无人车队的视觉语言延伸到海报、工牌与赛事提案。 | [autobots/](./autobots/) |
 | [为什么而活](https://luyuting7811-lab.github.io/yuting-portfolio/#p25) | 视觉影像 | 一部关于人工智能与人生意义的横屏动画短片。 | [purpose/](./purpose/) |
 | [反刍](https://luyuting7811-lab.github.io/yuting-portfolio/#p26) | 视觉影像 | 竖屏短片表现一场争执结束后不断回想的心理过程。 | [rumination/](./rumination/) |
+
+## 个人工作台
+
+[打开工作台](https://luyuting7811-lab.github.io/yuting-portfolio/workspace/) · [工作台目录](./workspace/)
+
+工作台默认显示 DDL，也可查看[原目录和原作品](https://luyuting7811-lab.github.io/yuting-portfolio/workspace/#manage)与[作品集](https://luyuting7811-lab.github.io/yuting-portfolio/workspace/#all)。教学安排采用 2026–2027 第一学期的个人快照。勾选、评分和笔记由当前浏览器保存。纸面材料提供在线阅读版本，部分源文件以目录、封面或预览代替。
 
 ## 本地预览
 

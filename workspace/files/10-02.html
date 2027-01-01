@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>Android 差异对照 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src10">← 返回项目</a></header><main><small>iPhone 取件码自动收集方案</small><h1>Android 差异对照</h1><h2>取件码助手：手机与电脑怎么配合</h2><p>&gt; 这份指南只适用于原仓库支持的 Android 手机。用户当前使用 iPhone，不能安装该项目 APK，也不能使用其 Root/LSPosed 抓码方式。iPhone 版本需要另行开发。</p><p>源码位置：`本机资料`</p><p>来源：&lt;https://github.com/O-kai/Xiaomi-HyperOs-pickup-code-grabber&gt;，本地复制时为 V4.3.0、提交 `7dcd390`。原作者采用 MIT 许可，版权和许可文件保留在源码目录。</p><h2>先分清各自做什么</h2><p>- 手机：安装 APK、让 LSPosed 抓取短信和应用通知、保存取件记录、显示桌面小组件。
+- 电脑：保存和阅读源码；装好开发环境后可编译 APK；用 USB 将 APK 传给手机，也能从手机复制导出的记录文件。
+- 不能直接做的事：这份源码没有把手机内的取件记录自动同步到电脑的功能。应用中的“系统待办”同步由手机系统自己的账号服务决定。它也没有接入本地旧版“淘宝包裹小助手”。</p><h2>只想使用现成应用</h2><p>1. 先确认手机系统和前提：仓库说明支持 HyperOS/MIUI、部分 ColorOS、MagicOS，Android 9+；完整自动抓码依赖 Root 和 LSPosed。不同机型的兼容性可能不同。
+2. 到原仓库 Releases 下载对应 APK。源码文件夹本身不是可直接安装的 APK。
+3. 用手机直接下载 APK，或电脑下载后用 USB 数据线传到手机的 `Download` 文件夹，再在手机“文件管理”中打开安装。
+4. 在手机 LSPosed 中启用“取件码助手”；按仓库 README 的“环境要求”勾选作用域。不同系统的短信包名不同，以该表和应用体检结果为准。
+5. 重启手机，打开应用，点首页状态卡，再点“点击体检”。检查通知提取白名单及系统待办写入状态。需要系统待办时，留意 Root 授权。</p><p>若手机没有 Root/LSPosed，先不要把“安装了 APK”等同于“自动抓码成功”。Root 有刷机与数据风险，先确认机型与现状，再决定是否进行。</p><h2>想在电脑上看手机里的取件记录</h2><p>手机应用的“取件记录 → 管理记录”（进阶模式也有记录管理入口）中，选择“导出记录 → CSV”。在系统文件选择器里保存到 `Download`。用 USB 数据线连接电脑，手机选择“文件传输”，电脑打开手机的 `Download` 文件夹，把 CSV 复制到电脑。CSV 可用 Excel 打开；也可导出 JSON 给程序读取。导出文件包含取件码、来源、地点、时间和状态，请当作私人文件保管。</p><p>这是手动导出，再次收到新取件码后需要重新导出。应用的本地记录只在手机上；即便系统待办同步到了别的设备，也不等于这个本地记录库同步了。</p><h2>想改源码并从电脑安装到手机</h2><p>1. 电脑需要 JDK 17 和 Android SDK（compileSdk 34）。安装 Android Studio 并配置 SDK 是常见做法。
+2. 在源码目录用 PowerShell 执行 `./gradlew.bat assembleDebug`。首次运行会下载 Gradle 和依赖，须联网。
+3. 成功后 APK 位于 `app\build\outputs\apk\debug\app-debug.apk`。
+4. 用 USB 传到手机安装；如果已安装官方签名版本，自编译 debug 包通常不能直接覆盖，会提示签名不一致。先导出需要保留的记录，再考虑卸载旧版；卸载会影响应用本地数据。
+5. 安装后在 LSPosed 启用模块、检查作用域并重启手机。修改抓取逻辑后也要重启，新的 Hook 才会生效。</p><p>本电脑目前没有检测到命令行 JDK、Android SDK 或 `adb`，所以尚未在此编译 APK 或通过 USB 安装。源码已完整克隆，克隆后未改动原仓库文件。</p><h2>与现有两个目录的关系</h2><p>`取件码` 是之前的个人淘宝包裹小助手；`kuaidi-project` 是小组演示页面。这个开源模块位于独立目录，三者目前没有数据连接。若以后想让小组页面自动显示这里的取件码，需要单独设计授权的数据通路，不能仅靠复制这份源码实现。</p></main></body></html>

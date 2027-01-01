@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>项目说明 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src11">← 返回项目</a></header><main><small>Reefline 海洋友好防晒独立站</small><h1>项目说明</h1><h2>Reefline 海洋友好冲浪防晒独立站</h2><p>&gt; 本文档描述当前实际网站，不保留旧版设计过程记录。Reefline 是课程 SEO 实战用的概念品牌，不代表真实产品已上市、通过检测或获得环保认证。</p><h2>1. 项目概况</h2><p>- 项目类型： 面向海外市场的英文静态独立站，主题为海洋友好与冲浪防晒。
+- 目标用户： 冲浪者、潜水员及海洋运动爱好者，关注户外防晒、皮肤健康与海洋环境。
+- 当前规模： 20 个正式 HTML 页面，含 6 个产品页、10 篇博客文章、1 个博客索引、1 个品牌故事页、1 个解决方案页和 1 个首页。
+- 当前用途： 课程展示与前端/SEO 原型。20 页关键词地图和 Semrush 格式指标矩阵已整理；矩阵文件标注为模拟数据，表单和购物车均为前端演示。</p><h2>2. 品牌与内容原则</h2><p>- 品牌名： Reefline。
+- 品牌口号： “Reef-conscious sun care for ocean people.”
+- 品牌定位： 为海洋运动人群提供审慎、清楚的防晒信息，关注配方标签、户外使用习惯和海洋环境议题。
+- 品牌个性： 专业、克制、熟悉冲浪场景；不使用无法证明的绝对环保承诺。
+- 视觉方向： 深海蓝绿、暖白与沙色；简洁、留白、图像优先。
+- 语言： 网站界面和页面内容为英文，不提供语言切换。
+- 事实边界： SPF、抗水时长、配方、成分、环境影响及产品功效均为概念设定或待核实信息。商业发布前须以实际配方、检测报告、标签和销售地法规为准。</p><h2>3. 当前网站结构</h2><p>```text
+01-Source-Code/
+├── index.html
+├── about.html
+├── solutions.html
+├── products/
+│   ├── surf-mineral-spf50.html
+│   ├── reef-safe-tinted.html
+│   ├── waterproof-sport-stick.html
+│   ├── sensitive-kids-mineral.html
+│   ├── after-sun-soothing-gel.html
+│   └── reef-safe-lip-balm.html
+├── blog/
+│   ├── index.html
+│   ├── why-reef-safe-sunscreen-matters.html
+│   ├── best-sunscreen-for-surfing-lips.html
+│   ├── mineral-vs-chemical-sunscreen-for-surfing.html
+│   ├── how-to-reapply-sunscreen-while-surfing.html
+│   ├── what-does-80-minute-water-resistant-mean.html
+│   ├── surf-trip-sun-protection-packing-list.html
+│   ├── post-surf-skin-care-routine-saltwater.html
+│   ├── cold-water-surfing-sun-wind-protection.html
+│   ├── how-to-avoid-white-cast-mineral-sunscreen.html
+│   └── surfing-with-sensitive-skin-rash-prevention.html
+├── assets/
+│   ├── site.css
+│   ├── site.js
+│   ├── hero-products.jpg                 # 保留的低分辨率原图
+│   ├── hero-products-hd.jpg               # 首页当前使用的一体式高清产品图
+│   └── images/
+│       ├── clear-ocean.jpg                 # 保留的海景素材，当前页面未引用
+│       ├── reef-sunlight.jpg                # 保留的海景素材，当前页面未引用
+│       └── products/                       # 6 张产品概念图
+├── robots.txt
+├── sitemap.xml
+└── _redirects
+```</p><p>产品页使用单层正式路径，博客文章使用 `/blog/slug`。正式 URL 与文件路径的映射由 `_redirects` 维护；本地 `本机资料` 预览由 `assets/site.js` 映射到对应 HTML。</p><h2>4. 页面与关键词地图</h2><p>以下页面规划表为 20 个正式 URL 分配主关键词、长尾词、意图和内链方向；指标字段另见 Semrush SEO 数据矩阵。矩阵覆盖美国与澳大利亚的搜索量、KD、Intent、CPC 和 SERP Features，日期为 2026-11-08。矩阵文件标注为“Simulated Enterprise Dataset”，属于模拟/建模数据，不是已核实的 Semrush 实际导出，不能据此声称真实月搜索量或竞争度。</p><p>| 页面 / URL | 英文主关键词 | 相关长尾词 | 搜索意图 | 主要内链方向 |
+| --- | --- | --- | --- | --- |
+| 首页 `/` | reef-safe surf sunscreen | reef-conscious sunscreen for surfers; mineral surf sunscreen | 商业调查 / 品牌发现 | 6 个产品页、About、Solutions、Blog |
+| 品牌故事 `/about` | reef-conscious surf sunscreen brand | reefline surf care brand; ocean-minded sunscreen brand | 品牌调查 | Solutions、博客索引、冲浪矿物防晒 |
+| 解决方案 `/solutions` | sun protection solutions for surfers | surf sunscreen routine; sun care for surf sessions | 商业调查 / 场景解决 | 6 个产品页、补涂指南 |
+| `/surf-mineral-spf50` | mineral sunscreen for surfing | SPF 50 mineral sunscreen for surfers; water-resistant mineral surf sunscreen | 交易 / 比较 | Solutions、礁区文章、补涂指南 |
+| `/reef-safe-tinted` | tinted mineral sunscreen | tinted reef-conscious sunscreen; mineral sunscreen tint | 交易 / 比较 | 首页、冲浪矿物防晒、泛白指南 |
+| `/waterproof-sport-stick` | mineral sunscreen stick for sports | water-resistant sunscreen stick for surfing; portable mineral SPF stick | 交易 / 比较 | Solutions、补涂指南、冲浪防晒 |
+| `/sensitive-kids-mineral` | gentle mineral sunscreen for kids | fragrance-free kids sunscreen; mineral sunscreen for sensitive skin | 交易 / 家庭场景 | Solutions、敏感肌文章、唇部防晒 |
+| `/after-sun-soothing-gel` | after sun soothing gel for surfers | aloe gel after surfing; post-surf skin care | 交易 / 晒后护理 | 晒后护理文章、冲浪防晒、唇膏 |
+| `/reef-safe-lip-balm` | reef conscious spf lip balm | surf lip balm SPF; reef-conscious lip sun care | 交易 / 比较 | 唇部防晒文章、补涂指南、冲浪防晒 |
+| 博客索引 `/blog` | surf sun care blog | surf sunscreen articles; ocean sun care guides | 信息 / 内容发现 | 10 篇文章、相关产品页 |
+| `/blog/why-reef-safe-sunscreen-matters` | why reef-conscious sunscreen matters | is reef-safe sunscreen a real certification; sunscreen ingredients and coral reefs | 信息 / 认知 | 冲浪矿物防晒、唇膏、成分比较 |
+| `/blog/best-sunscreen-for-surfing-lips` | sunscreen for surfing lips | best SPF lip balm for surfing; how often to reapply lip sunscreen | 信息 / 解决问题 | SPF 润唇膏、运动棒、冲浪矿物防晒 |
+| `/blog/mineral-vs-chemical-sunscreen-for-surfing` | mineral vs chemical sunscreen for surfing | mineral sunscreen for surfers; sunscreen filter types for water sports | 信息 / 比较 | 冲浪矿物防晒、润色防晒、礁区文章 |
+| `/blog/how-to-reapply-sunscreen-while-surfing` | how to reapply sunscreen while surfing | sunscreen after swimming; surf sunscreen reapplication routine | 信息 / 操作 | 冲浪矿物防晒、运动棒、SPF 润唇膏 |
+| `/blog/what-does-80-minute-water-resistant-mean` | 80 minute water resistant sunscreen meaning | 80-minute sunscreen label; water-resistant SPF test | 信息 / 标签解释 | 冲浪矿物防晒、补涂指南 |
+| `/blog/surf-trip-sun-protection-packing-list` | surf trip sun protection packing list | sunscreen checklist for surf travel; surf sunscreen essentials | 信息 / 清单 | Solutions、冲浪防晒、润唇膏、晒后凝胶 |
+| `/blog/post-surf-skin-care-routine-saltwater` | post surf skin care routine | rinse salt water after surfing; after-sun moisturizer routine | 信息 / 晒后护理 | 晒后凝胶、冲浪矿物防晒 |
+| `/blog/cold-water-surfing-sun-wind-protection` | cold water surfing sun protection | sunscreen for cold-water surfing; protect face surfing in winter | 信息 / 场景问题 | 冲浪矿物防晒、SPF 润唇膏、Solutions |
+| `/blog/how-to-avoid-white-cast-mineral-sunscreen` | mineral sunscreen without white cast tips | tinted mineral sunscreen; apply mineral sunscreen evenly | 信息 / 使用方法 | 润色防晒、冲浪矿物防晒 |
+| `/blog/surfing-with-sensitive-skin-rash-prevention` | surfing with sensitive skin sunscreen | fragrance-free surf sunscreen; mineral sunscreen sensitive skin | 信息 / 肌肤问题 | 儿童矿物防晒、成分比较、冲浪矿物防晒 |</p><h2>5. 博客内容矩阵</h2><p>| 分类 | 文章页面 | 核心内容 |
+| --- | --- | --- |
+| 成分科普 | Why Reef-Conscious Sunscreen Matters for Surfers | “reef-safe”用语边界、成分与环境议题 |
+| 成分科普 | Mineral vs. Chemical Sunscreen for Surfing | 防晒滤剂类型与标签比较 |
+| 成分科普 | What Does 80-Minute Water-Resistant Sunscreen Mean? | 抗水标签与使用说明 |
+| 成分科普 | How to Reduce Mineral Sunscreen White Cast | 涂抹方式与润色选择 |
+| 冲浪实操 | How to Choose the Best Sunscreen for Surfing Lips | 唇部防晒与补涂 |
+| 冲浪实操 | How to Reapply Sunscreen While Surfing | 水上活动中的补涂流程 |
+| 冲浪实操 | Surf Trip Sun Protection Packing List | 冲浪旅行防晒清单 |
+| 冲浪实操 | Cold-Water Surfing Sun &amp; Wind Protection | 冷水环境下的日晒与风吹防护 |
+| 晒后护理 | Post-Surf Skin Care After Saltwater | 冲浪后的清洁与护理信息 |
+| 晒后护理 | Surfing With Sensitive Skin: Rash Prevention | 敏感肌与刺激风险提示 |</p><p>博客用于承接长尾信息需求，并通过自然锚文本链接至相关产品页。健康与产品标签相关内容属于课程演示，发布前需根据权威来源及目标市场规则复核。</p><h2>6. 当前设计与技术实现</h2><p>- 页面技术： 静态 HTML5、共享 `assets/site.css`、原生 JavaScript；页面通过 Tailwind CDN 和 Manrope Google Fonts 外链加载字体/样式资源。
+- 首页： 使用 `01-Source-Code/assets/hero-products-hd.jpg` 作为 6 款产品的一体式 16:9 背景图；产品图不再以独立切片叠加。六个透明热区按百分比定位，支持点击、拖拽与悬停名称提示；左侧为无卡片背景的品牌文案。
+- 动效： 首页加载 GSAP 与 Draggable，用于舞台视差、水波滤镜、拖拽回弹和点击转场；无依赖时提供原生 Pointer 拖拽回退。产品详情页当前未加载 GSAP 或 Vanilla-Tilt.js。
+- 产品页： 6 页共用简洁购买控制区，支持规格选择、概念价格、加入演示购物车和购物袋抽屉。购物车数据只存在当前浏览器会话，不创建订单、不收款。
+- 产品图片： `assets/images/products/` 下的 6 张 PNG 与首页大图都是课程概念视觉，不代表实际生产包装或商品。
+- 首页表单： 仅显示前端演示状态，不发送或保存邮箱，也未连接 CRM。
+- 响应式与无障碍： 使用共享断点、键盘焦点样式，并尊重 `prefers-reduced-motion`。</p><h2>7. 技术 SEO 与发布状态</h2><p>- 20 个页面均有 Title、Meta Description、Canonical 和单个 H1；静态复核时 Title 均少于 60 字符，Title、Description 和 Canonical 均唯一。
+- `sitemap.xml` 当前包含 20 个 URL；`robots.txt` 允许抓取并指向 Sitemap。
+- `_redirects` 包含 19 个非首页扁平 URL 映射；`site.js` 提供对应的本地 `本机资料` 路由映射。
+- 公开预览： https://reefline-ocean-sun-care.luyutingg1.chatgpt.site。全站 Canonical、OG URL、`robots.txt` 与 `sitemap.xml` 已使用此 HTTPS 域名；如后续绑定正式自定义域名，需同步更新这些地址。
+- 线上 HTTP 复核： Sitemap 中 20 个页面 URL、首页样式与主图，以及 `robots.txt`、`sitemap.xml` 均返回 HTTP 200。仍需人工复核页面交互、图片版权、表单隐私说明、产品宣称和目标市场法规。</p><h2>8. 当前进度与待办</h2><h2>已完成</h2><p>- 20 页网站结构：1 首页、1 About、1 Solutions、6 产品页、1 博客索引、10 篇博客。
+- 20 页关键词与内链地图；另附覆盖美国与澳大利亚、包含搜索量、KD、意图、CPC 和 SERP 特征的 Semrush 格式指标矩阵。该矩阵源文件明确标注为模拟数据。
+- 全站基础 SEO 文件：20 个 Sitemap URL、robots.txt 与 19 条扁平 URL 重定向。
+- 首页产品视觉、六个透明产品热区、本地路由和产品页购物车演示。
+- 课程项目 Markdown 完整复盘报告（`01-Source-Code/reefline_complete_project_documentation_final_report.md`）与最终源文件提交包。</p><h2>尚未完成</h2><p>1. 如果课程要求真实平台数据，需用 Semrush 或课程指定工具核验矩阵中的模拟搜索量与 KD，并保存查询来源、地区和日期；当前数据不能称为实际平台导出。
+2. 网站已发布为公开预览并完成 20 个页面 URL 的 HTTP 状态复核；后续如绑定正式自定义域名，需更新 Canonical、OG、robots.txt 与 sitemap.xml。
+3. 真实配方、检测报告、包装授权与销售地法规仍待确认；未完成前网站只作为课程概念原型。</p><h2>9. 交付物</h2><p>`交付物/` 存放对外提交用的成品，与源码分开：</p><p>| 路径 | 内容 | 状态 |
+| --- | --- | --- |
+| `交付物/Reefline_独立站项目_最终提交包_20261108.zip` | 最终提交包（45 个条目：20 页源码、assets、SEO 文件与项目复盘报告） | 内容与当前 `01-Source-Code/` 逐文件一致，为准 |
+| `交付物/历史版本/Reefline_最终提交包_20261108_较早版本.zip` | 同一日较早一次打包（25 个文件与最终版不同） | 仅留档，不要对外发送 |
+| `交付物/白底单品图/` | 6 张产品白底概念图（中文命名，与 `01-Source-Code/assets/images/products/` 中的图片相同） | 设计交付用；网站引用的是 `assets/images/products/` 那一份 |</p><h2>10. 维护与回退规则</h2><p>- 每次改版前，只备份本轮将修改的 HTML、`assets/site.css`、`assets/site.js` 和 README；不要移动或覆盖 20 页基础结构及产品图片。
+- 视觉不满意时，从改版前备份恢复对应文件；恢复后检查首页、产品页、20 页数量、导航、本地路由、SEO 标签和图片资源。
+- 未确认归属的图片和素材先保留；清理只针对确认未被网站引用的生成代码/缓存资源。
+- 本目录是静态网站源文件，不要把预览缓存、浏览器 profile 或设计工具运行产物放入 `01-Source-Code/`。</p><h2>11. 学习区与网站内容的隔离规则</h2><p>- 学习默认只讨论，不改站点。 在数字营销、品牌传播、内容写作或其他学习区域阅读课程、做笔记、分析案例、制作 PDF 或提出优化想法，都不能自动成为修改本网站网页、文案、SEO 标签、图片、样式、脚本或页面结构的授权。
+- 建议先进入提案，再决定实施。 学习中发现的改进点先记录为建议，说明对应页面、用户问题、预期变化和依据；未经明确要求，不把建议直接写进 HTML 或其他站点文件。
+- 本地修改需要单独明确。 只有用户明确要求修改本网站或指定页面后，才改相应的本地源文件；动手前说明范围，完成后列出修改文件及本地状态。授权某次修改不等于授权其他页面或后续学习任务。
+- 发布与本地修改分开。 修改本地文件不代表可以更新公开预览。只有用户明确要求发布、部署或更新线上预览时，才执行发布；发布前说明将发布的版本和文件范围，并检查相关页面、链接、表单状态、产品声明与必要资源。
+- 所有权威状态要可辨认。 站点建议可标为“待讨论”；收到明确请求后标为“已授权”；本地源文件修改后标为“本地已修改”；线上实际更新并确认后才标为“已发布”。不得把建议、本地修改或部署准备描述为已上线。
+- 学习知识不能直接变成品牌事实。 课程案例、模拟数据、行业通用说法和 AI 生成建议只能用于提出假设；产品参数、功效、环保属性、用户评价、市场数据和经营结果必须有适用的真实依据，未经核实不得写成网站事实。
+- 控制每次改动并留回退点。 一次改版聚焦明确目标，限定页面和文件范围，先备份将修改的文件；完成后记录改动与原因。若用户只要求讨论或比较方案，不创建、修改或替换站点文件。</p><h2>建议的内容更迭方式</h2><p>1. 提出问题： 记录用户任务、页面位置、当前文案/流程和证据来源，不先改代码。
+2. 形成方案： 写出改稿、目标读者、预期行为、指标口径及待核实内容；区分事实、推断和建议。
+3. 明确授权： 由用户确定要改的页面和范围；讨论方案本身不视为修改授权。
+4. 本地实施与核对： 只改获授权范围，记录备份和文件清单；检查链接、事实边界、页面呈现和相关功能。
+5. 单独决定发布： 将本地版本与线上版本区别说明，用户明确要求后再部署；部署后核对线上实际结果并更新状态记录。</p><h2>建议的提案记录格式</h2><p>| 字段 | 记录内容 |
+| --- | --- |
+| 提案编号 / 日期 | 便于讨论和回查 |
+| 页面与位置 | URL、文件路径或页面区块 |
+| 用户问题 | 这项修改要解决什么体验或信息问题 |
+| 当前状态与依据 | 当前内容、来源、数据日期；未知项明确标注 |
+| 建议改法 | 文案或功能提议，以及预期行为 |
+| 状态 | 待讨论 / 已授权 / 本地已修改 / 已发布 |
+| 回退方式 | 备份位置或恢复步骤 |</p></main></body></html>

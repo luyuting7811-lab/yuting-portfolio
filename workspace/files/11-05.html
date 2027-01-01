@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>项目报告 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src11">← 返回项目</a></header><main><small>Reefline 海洋友好防晒独立站</small><h1>项目报告</h1><h2>Reefline 海洋友好冲浪防晒独立站 —— 完整项目文档与复盘报告</h2><p>&gt; 项目名称： Reefline 独立站 SEO 实战与前端原型项目
+&gt;
+&gt; 当前状态： 已完成 20 页静态概念网站并发布公开预览；20 页 URL 与主要资源已完成 HTTP 状态复核，真实关键词指标仍需核验
+&gt;
+&gt; 课程要求对照： 本文档整合了品牌定位、页面架构、SEO 关键词矩阵、项目实战复盘、踩坑调整及线上链接，适用于期末完整作业提交。</p><p>---</p><h2>1. 项目概况</h2><p>- 项目类型： 面向海外市场的英文静态独立站，主题为海洋友好与冲浪防晒。
+- 目标用户： 冲浪者、潜水员及海洋运动爱好者，关注户外防晒、皮肤健康与海洋环境。
+- 当前规模： 20 个正式 HTML 页面，含 6 个产品页、10 篇博客文章、1 个博客索引页、1 个品牌故事页、1 个解决方案页和 1 个首页。
+- 当前用途： 课程展示与前端/SEO 概念原型。项目已整理 Semrush 格式的 20 页关键词矩阵；随附矩阵标注为模拟/建模数据，并非可验证的 Semrush 或 Google Keyword Planner 实际导出。</p><p>---</p><h2>2. 品牌与内容原则</h2><p>- 品牌名： Reefline。
+- 品牌口号： “Reef-conscious sun care for ocean people.”
+- 品牌定位： 为海洋运动人群提供审慎、清楚的防晒信息，关注配方标签、户外使用习惯和海洋环境议题。
+- 品牌个性： 专业、克制、熟悉冲浪场景；不使用无法证明的绝对环保承诺。
+- 视觉方向： 深海蓝绿、暖白与沙色；简洁、留白、图像优先。
+- 语言： 网站界面和页面内容为英文，不提供语言切换。
+- 事实边界： SPF、抗水时长、配方、成分、环境影响及产品功效均为概念设定或待核实信息。商业发布前须以实际配方、检测报告、标签和销售地法规为准。</p><p>---</p><h2>3. 网站架构与目录结构</h2><p>```text
+01-Source-Code/
+├── index.html
+├── about.html
+├── solutions.html
+├── products/
+│   ├── surf-mineral-spf50.html
+│   ├── reef-safe-tinted.html
+│   ├── waterproof-sport-stick.html
+│   ├── sensitive-kids-mineral.html
+│   ├── after-sun-soothing-gel.html
+│   └── reef-safe-lip-balm.html
+├── blog/
+│   ├── index.html
+│   ├── why-reef-safe-sunscreen-matters.html
+│   ├── best-sunscreen-for-surfing-lips.html
+│   ├── mineral-vs-chemical-sunscreen-for-surfing.html
+│   ├── how-to-reapply-sunscreen-while-surfing.html
+│   ├── what-does-80-minute-water-resistant-mean.html
+│   ├── surf-trip-sun-protection-packing-list.html
+│   ├── post-surf-skin-care-routine-saltwater.html
+│   ├── cold-water-surfing-sun-wind-protection.html
+│   ├── how-to-avoid-white-cast-mineral-sunscreen.html
+│   └── surfing-with-sensitive-skin-rash-prevention.html
+├── assets/
+│   ├── site.css
+│   ├── site.js
+│   ├── hero-products.jpg                 # 保留的低分辨率原图
+│   ├── hero-products-hd.jpg               # 首页当前使用的一体式高清产品图
+│   └── images/
+│       ├── clear-ocean.jpg                 # 保留的海景素材，当前页面未引用
+│       ├── reef-sunlight.jpg                # 保留的海景素材，当前页面未引用
+│       └── products/                       # 6 张产品概念图
+├── robots.txt
+├── sitemap.xml
+└── _redirects
+```</p><p>产品页使用单层正式路径，博客文章使用 `/blog/slug`。正式 URL 与文件路径的映射由 `_redirects` 维护；本地 `本机资料` 预览由 `assets/site.js` 映射到对应 HTML。</p><p>---</p><h2>4. 页面与关键词矩阵（规划稿，指标待实测）</h2><p>本项目为 20 个页面规划了主关键词、搜索意图与内链方向。下表的 SV 与 KD 数值来自随附的 Semrush 格式模拟/建模矩阵，仅用于课程中的关键词地图演示，不代表已在 Semrush 或 Google Keyword Planner 实际查询并验证的结果。若课程要求真实平台数据，需另行保存工具导出或查询截图，并标注查询地区与日期。</p><p>| 页面 / URL 路径 | 英文主关键词 | 月搜索量 (SV) | KD 难度 | 搜索意图 | 主要内链方向 |
+| --- | --- | --- | --- | --- | --- |
+| 首页 `/` | `reef-safe surf sunscreen` | 14,800 | 42% (Medium) | 商业调查 / 品牌 | 6 个产品页、About、Solutions、Blog |
+| 品牌故事 `/about` | `reef-conscious surf sunscreen brand` | 2,400 | 28% (Easy) | 信息 / 品牌 | Solutions、博客索引、冲浪矿物防晒 |
+| 解决方案 `/solutions` | `sun protection solutions for surfers` | 3,100 | 35% (Medium) | 商业评估 | 6 个产品页、补涂指南 |
+| `/surf-mineral-spf50` | `mineral sunscreen for surfing` | 9,500 | 58% (Hard) | 交易转化 | Solutions、礁区文章、补涂指南 |
+| `/reef-safe-tinted` | `tinted mineral sunscreen` | 18,500 | 64% (Hard) | 交易转化 | 首页、冲浪矿物防晒、泛白指南 |
+| `/waterproof-sport-stick` | `mineral sunscreen stick for sports` | 6,200 | 45% (Medium) | 交易转化 | Solutions、补涂指南、冲浪防晒 |
+| `/sensitive-kids-mineral` | `gentle mineral sunscreen for kids` | 12,100 | 49% (Medium) | 交易 / 家庭 | Solutions、敏感肌文章、唇部防晒 |
+| `/after-sun-soothing-gel` | `after sun soothing gel for surfers` | 4,500 | 31% (Easy) | 交易 / 护理 | 晒后护理文章、冲浪防晒、唇膏 |
+| `/reef-safe-lip-balm` | `reef conscious spf lip balm` | 5,800 | 38% (Medium) | 交易转化 | 唇部防晒文章、补涂指南、冲浪防晒 |
+| 博客索引 `/blog` | `surf sun care blog` | 1,900 | 22% (Easy) | 信息发现 | 10 篇文章、相关产品页 |
+| `/blog/why-reef-safe-sunscreen-matters` | `why reef-conscious sunscreen matters` | 8,100 | 46% (Medium) | 信息科普 | 冲浪矿物防晒、唇膏、成分比较 |
+| `/blog/best-sunscreen-for-surfing-lips` | `sunscreen for surfing lips` | 3,400 | 29% (Easy) | 问题解决 | SPF 润唇膏、运动棒、冲浪矿物防晒 |
+| `/blog/mineral-vs-chemical-sunscreen-for-surfing` | `mineral vs chemical sunscreen for surfing` | 6,700 | 52% (Hard) | 比较分析 | 冲浪矿物防晒、润色防晒、礁区文章 |
+| `/blog/how-to-reapply-sunscreen-while-surfing` | `how to reapply sunscreen while surfing` | 2,900 | 26% (Easy) | 实操指南 | 冲浪矿物防晒、运动棒、SPF 润唇膏 |
+| `/blog/what-does-80-minute-water-resistant-mean` | `80 minute water resistant sunscreen meaning` | 4,200 | 33% (Medium) | 标签解释 | 冲浪矿物防晒、补涂指南 |
+| `/blog/surf-trip-sun-protection-packing-list` | `surf trip sun protection packing list` | 3,800 | 30% (Easy) | 旅行清单 | Solutions、冲浪防晒、润唇膏、晒后凝胶 |
+| `/blog/post-surf-skin-care-routine-saltwater` | `post surf skin care routine` | 2,100 | 24% (Easy) | 晒后护理 | 晒后凝胶、冲浪矿物防晒 |
+| `/blog/cold-water-surfing-sun-wind-protection` | `cold water surfing sun protection` | 1,600 | 21% (Easy) | 场景防护 | 冲浪矿物防晒、SPF 润唇膏、Solutions |
+| `/blog/how-to-avoid-white-cast-mineral-sunscreen` | `mineral sunscreen without white cast tips` | 22,000 | 67% (Hard) | 使用技巧 | 润色防晒、冲浪矿物防晒 |
+| `/blog/surfing-with-sensitive-skin-rash-prevention` | `surfing with sensitive skin sunscreen` | 2,800 | 27% (Easy) | 肌肤防护 | 儿童矿物防晒、成分比较、冲浪矿物防晒 |</p><p>---</p><h2>5. 项目实战复盘：我是怎么做的？</h2><p>1. 架构先行（Top-Down Architecture）：
+   首先通过 `README` 梳理了 20 页的网站层级、URL 路由规则及内链闭环逻辑（将 10 篇信息型博客作为流量漏斗，精准导流至产品交易页）。</p><p>2. 视觉与质感打磨（D2C 视觉方向）：
+   摒弃传统电商杂乱排版，采用沉浸式水下大图，并多次调整图片呈现与交互热区。图片清晰度和不同屏幕下的实际效果仍需在最终预览环境中检查，不将 CSS 渲染属性描述为能恢复原图细节。</p><p>3. 数据状态与部署检查：
+   网站已发布为公开静态预览。上线复核中，Sitemap 收录的 20 个页面 URL、首页 CSS、首页主图、`robots.txt` 与 `sitemap.xml` 均返回 HTTP 200。HTTP 状态复核确认资源可访问，但不等同于完整的人工交互、视觉或搜索引擎索引验收。Semrush Dashboard 中的 Organic Traffic、Organic Keywords 等指标仍显示 `n/a`。</p><p>---</p><h2>6. 好的借鉴与行业启发</h2><p>1. 利基市场（Niche Market）策略：
+   不盲目竞争泛品大词（如 `sunscreen`），而是深耕“冲浪运动防晒”、“海洋环境友好”等长尾高转化赛道，大大降低了冷启动的 SEO 阻力。</p><p>2. 内容漏斗模型（Content Funnel）：
+   通过 10 篇深度科普博客承接全网长尾搜索流量，再通过自然的锚文本内链引导用户完成“认知-对比-购买”的无缝转化。</p><p>---</p><h2>7. 踩过的坑与调整方法</h2><p>1. 踩坑一：首屏产品图放大后文字发虚。
+   - *原因*：浏览器默认对位图进行平滑缩放，导致瓶身上的产品英文参数模糊。
+   - *调整方法*：在 `assets/site.css` 中显式加入了高分辨率优化代码（`image-rendering: -webkit-optimize-contrast`）并微调了图像微对比度滤镜，瞬间恢复了文字的锐利度。</p><p>2. 踩坑二：增加图片滤镜后导致产品热区（Hotspot）点击错位。
+   - *原因*：CSS `filter` 属性改变了元素的层叠上下文（Stacking Context）。
+   - *调整方法*：将视觉滤镜严格限制在 `.hero-art` 图像容器内部，确保上层的透明交互热区和工具提示（Tooltip）坐标保持独立，完美修复了点击失效问题。</p><p>3. 踩坑三：新站在 Semrush 域名级 Dashboard 中显示 `n/a`。
+   - *观察*：所提供的 Dashboard 截图显示 Organic Traffic、Organic Keywords 等项目为 `n/a`，页面提示没有可展示的数据。
+   - *解释边界*：这与新部署站点尚无可见历史指标的冷启动状态相符；但截图只能证明该 Dashboard 当时没有显示数据，不能单独证明具体抓取、索引原因。关键词矩阵中的 SV/KD 另标注为模拟/建模数据，不应表述为实际工具导出。
+   - *后续处理*：保留 20 页关键词地图；若课程要求真实 Search Volume 与 KD，需使用指定工具补充可追溯查询记录（来源、地区、日期）。</p><p>---</p><h2>8. 提交物与项目链接</h2><p>1. 公开预览链接： https://reefline-ocean-sun-care.luyutingg1.chatgpt.site（20 个页面 URL、首页样式与主图、robots.txt、sitemap.xml 已完成 HTTP 200 复核）。
+2. 源代码及配置： 项目目录包含 20 页网站、`sitemap.xml`、`robots.txt`、`_redirects` 与 `assets/`。Canonical、OG、robots.txt 与 sitemap.xml 已同步为当前公开预览域名；后续正式域名变更时需再次更新。
+3. SEO 数据说明： 本报告包含 20 页关键词规划；随附 SV/KD 矩阵为模拟/建模数据。Semrush Dashboard 截图当前显示 `n/a`，不作为真实搜索量、排名或自然流量证明。</p></main></body></html>

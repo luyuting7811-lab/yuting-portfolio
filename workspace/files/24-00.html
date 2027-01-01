@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>项目说明 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src24">← 返回项目</a></header><main><small>SHEIN AI 创新挑战赛 O1 爆品早知道</small><h1>项目说明</h1><h2>爆爆爆｜SHEIN O1 爆品早知道</h2><p>这是我们两人参加 SHEIN AI 创新挑战赛 O1「爆品早知道」的协作仓库。</p><h2>要完成什么</h2><p>根据新品上架时可见的商品、店铺和类目信息，为每件待预测商品输出：</p><p>```csv
+item_id,score,decision
+```</p><p>其中 `score` 是 0–1 的上新优先级分，`decision` 为「放行」或「驳回」。具体数据口径、评分方式和最终运行要求，以 O1 官方资料包的 `README.md` 与 `data_dictionary.md` 为准。</p><h2>当前进度</h2><p>- 仓库结构已建立。
+- `predict.py` 是比赛要求的命令入口，目前只有接口占位，尚未实现预测。
+- `docs/` 暂时留空，后续一起补赛题笔记、实验记录、运营流程和 AI 协作记录。
+- `web/` 预留给运营网页；先由真实预测结果确定展示内容。</p><h2>分工（初版）</h2><p>| 方向 | 主负责人 | 第一阶段交付 |
+| --- | --- | --- |
+| 数据、预测与离线运行 | 后端/建模负责人 | 跑通官方基线与本地验证，完成第一版 `predict.py` |
+| 运营流程与前端 | 产品/前端负责人 | 画出「新品列表 → 单品判断 → 人工复核」流程 |
+| 接口、结果核对、报告 | 两人共同 | 确认程序输出与网页展示一致，记录真实测试结果 |</p><h2>目录</h2><p>```text
+predict.py   比赛要求的预测入口
+o1_model/    预测相关代码，按实际需要添加
+web/         运营网页
+docs/        文档，暂留空
+```</p><h2>数据与协作</h2><p>官方资料包和解压后的数据只在各自电脑上使用，不提交到这个仓库。`data/`、`local_data/`、`outputs/` 等本地目录已被 `.gitignore` 排除。</p><p>从 `main` 建短期分支，每次完成一个小改动后发 Pull Request，请另一人检查再合并。第一阶段先确保预测命令能运行、生成完整结果，并通过资料包的格式校验。</p><h2>预测命令（待实现）</h2><p>```bash
+python predict.py --data-dir &lt;数据目录&gt; --out submission.csv
+```</p><p>当前 `predict.py` 只接受这个命令格式，暂不生成结果；由建模负责人完成第一版。</p></main></body></html>

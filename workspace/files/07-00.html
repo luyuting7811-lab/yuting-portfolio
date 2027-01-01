@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>安装与使用说明 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src7">← 返回项目</a></header><main><small>微信本地消息助手</small><h1>安装与使用说明</h1><h2>微信本地消息助手 · 测试版</h2><p>这个小工具把 Windows 通知中的微信消息收进本机，匹配关键词并整理近期通知。ChatGPT 模式会先复制你选中的消息，由你决定是否粘贴发送；不会自动上传聊天内容。</p><h2>安装与启动</h2><p>1. 在管理员 PowerShell 中运行 `winapp cert install .\devcert.cer`，信任这份本机测试证书。
+2. 安装 `微信本地消息助手_测试版.msix`，可双击安装，或运行 `Add-AppxPackage -Path .\微信本地消息助手_测试版.msix`。
+3. 从开始菜单启动“微信本地消息助手”，点击“连接微信通知”并在 Windows 授权弹窗中允许。微信需要开启桌面通知和消息预览。</p><p>本机的包已签名并包含 .NET 与 Windows App SDK 运行时。直接从源码运行 `winapp run .` 还需要启用 Windows 开发人员模式。</p><h2>源码启动</h2><p>需要 .NET 8 SDK 和 WinApp CLI。在 `源码` 目录运行：</p><p>```powershell
+$env:DOTNET_ROOT = (Resolve-Path &#x27;..\..\..\work\dotnet-sdk&#x27;).Path
+$env:PATH = &quot;$env:DOTNET_ROOT;$env:PATH&quot;
+winapp run .
+```</p><p>本工作区已在 `work\dotnet-sdk` 放置 .NET 8 SDK，并安装 WinApp CLI。</p><h2>重新打包</h2><p>在 `源码` 目录运行：</p><p>```powershell
+winapp cert generate --manifest .\Package.appxmanifest --output .\devcert.pfx --export-cer
+winapp package .\WeChatLocalAssistant.csproj -c Release --arch x64 --cert .\devcert.pfx --cert-password [请填写自己的证书口令] --property SelfContained=true --output &#x27;..\微信本地消息助手_测试版.msix&#x27;
+```</p><h2>文件与限制</h2><p>- `源码\Models`：消息和设置数据结构；`源码\Services`：通知读取、微信来源过滤、关键词、摘要、导出和本机存储。
+- 本机记录在 `%LOCALAPPDATA%\WeChatLocalAssistant\messages.json`，最多 500 条，可在应用内清除。
+- 只读 Windows 通知预览，不读取微信聊天数据库；微信未展示正文预览时，助手也拿不到正文。
+- 本机摘要按发送者、关键词和近期摘录整理，不是云端 AI 语义总结。</p></main></body></html>

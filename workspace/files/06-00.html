@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>使用说明 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src6">← 返回项目</a></header><main><small>正大杯练习学习助手 MVP</small><h1>使用说明</h1><h2>练习学习助手 MVP</h2><p>Windows 本地练习工具：打开练习题截图、框选题目、OCR 识别并校对，再打开限定官方域名的资料检索页面。它不会连接或操作答题网页，也不自动选择或提交答案。</p><h2>启动</h2><p>1. 安装 Python 3.10 或更新版本。
+2. 在此目录打开 PowerShell，运行：</p><p>```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   py app.py
+   ```</p><p>首次使用 RapidOCR 可能需要联网下载 OCR 模型。截图仅在本机内存处理，不会自动保存或上传。</p><h2>使用</h2><p>1. 点击“打开练习截图”。
+2. 在图片上拖动框选题目区域。
+3. 点击“识别选区”，校对并修改右侧文本。
+4. 选择“国家统计局”或“政府网站”检索。搜索结果需自行确认来源是否相关、是否为现行材料。
+5. 可复制校对后的题目文本，交给获准使用的 AI 助手进行解释。</p><h2>当前限制</h2><p>- OCR 结果必须校对；低质量图片、复杂公式和遮挡文字可能识别错误。
+- 官方站点检索会打开浏览器搜索页，不等于答案已由官方资料证实。
+- MVP 不输出自动判题结论，也不保证正确率。后续可以在取得明确模型/API配置后增加“引用原文的讲解”模块。
+- 仅用于练习和复习；不读取、控制或提交任何考试页面。</p></main></body></html>

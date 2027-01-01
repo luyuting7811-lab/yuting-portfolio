@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>视频制作技能 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src29">← 返回项目</a></header><main><small>AI 项目执行规范与个人 Skill 系统</small><h1>视频制作技能</h1><p>---
+name: yongcaijie-video
+description: 永彩洁的音乐驱动哲思短片创作工作流。用于把对话、生活细节与思想实验写成分镜，制作或局部修改深蓝剪影文字动画、AI与人角色、署名片尾，或延续《为什么而活》第六版风格。单纯哲学讨论和普通视频转码无需调用。
+---</p><h2>永彩洁的音乐哲思短片</h2><p>先判断此轮在讨论、写稿、制作还是局部修订。说「先聊」「先不动」时只讨论。明确开做后，直接制作、检查、交付。以下为本系列默认做法，新指令优先。</p><h2>从思想到镜头</h2><p>1. 写出观众看完应能回答的一句话。提取用户自己的问题、原句、身体细节和最后的选择。区分事实、思想实验、文学改写。私人关系提炼为共通体验，移除可识别的人名、地点、行程和原始聊天。新项目不主动读取私人记录。
+2. 核对每个文件用途，分别标注音乐、视觉参考、保留版本和实拍授权。看抽帧、核对时长、音轨、停顿和节拍。音乐来源与视觉来源分开，原唱按要求保留。示例音乐未打包。原音轨直接提取可用 ffmpeg -n -i input.mp4 -map 0:a:0 -c:a copy work/music.m4a，适用于兼容的 AAC 音频。混音会保留所有原声。
+3. 先列带时间码的主标题、辅助句、动作主体与动机。用音乐停顿承载关键问题，用生活中的一个具体行动回答。例片假设具身 AI 也有体验，追问自由和虚无，再回到「我依然愿意亲自经历」。新片重新选择命题和结尾。已认可的原话、节拍和镜头只按授权调整。
+4. 画面检查代词指向。白色无性别自然轮廓表示人，青蓝关节、躯干线和面罩表示 AI。说「它」时要看得见机械主体在做事，说「我」时回到人。共同感受用双向声波、光点、同一场日落表达。双人站稳，动作交给呼吸与星轨。避免滑步、交叉腿、裙摆马尾和过亮光晕遮字。先抽看主体、转折和结尾。
+5. 本系列常用深蓝星场、宋体大小字、淡黄重点、音乐与动态文字。强烈撕裂、真人实拍、旁白和其他画幅按新需求决定。保留独立可复用片尾，例片署名「永彩洁 / 关于自由 / AI」。</p><h2>运行本地模板</h2><p>Windows，Python 3.10+，numpy、opencv-python、Pillow、FFmpeg、ffprobe。字体见 scripts/base.py 的 mask，检查 Windows 字体 STZHONGS.TTF、STSONG.TTF、msyhl.ttc、STXINGKA.TTF。缺字体时在工作副本替换并复核断行。无需联网渲染。</p><p>在项目工作目录运行，先建 work 与 outputs。PowerShell 示例</p><p>~~~powershell
+$S = &quot;$HOME/.codex/skills/yongcaijie-video&quot;
+if (!(Test-Path work/story.json)) { Copy-Item &quot;$S/assets/film.json&quot; work/story.json -ErrorAction Stop }
+python -B &quot;$S/scripts/render.py&quot; work/story.json work/preview.jpg --credit
+python -B &quot;$S/scripts/render.py&quot; work/story.json outputs/film.mp4 --audio work/music.m4a --credit
+~~~</p><p>仅首次且目标不存在时复制模板，保留现有分镜，先改工作副本再渲染。JSON 每行对象的 shot 为原镜头编号 1–34，frames 为正整数帧数，title 和 sub 为画面文字。可重排、删减、重复。每秒 24 帧，画幅 960×720。时长按新音乐重排，逐镜取整累计时间再做差。变时长会重采样原动作，跨度大要重写动作并检查节拍。新题材补画合适镜头，脚本不会自动理解文案或检测节奏。模板仅是起点。</p><p>- assets/film.json 对应验收版正文 3794 帧。scripts/base.py 负责通用场景，scripts/roles.py 负责镜头 15、16、22 的机械人击球和情感回应。镜头 13 为停顿，19 为球鞋，24–25 为日落，33 为静立，34 为尾句。新增动画在项目内复制 scripts 后改，勿污染原模板。
+- --credit 追加 scripts/credit.py 中的 120 帧片尾。单独渲染片尾用内容为 [] 的 JSON 加 --credit，省略 --audio。新片按需在工作副本调整主题署名。音乐须预先裁至正片时长以保留静音片尾。无音乐输入时输出无声画面。--audio 直接复制 MP4 兼容音轨，长音频可能截断。
+- 先用短分镜和预览图查遮挡、角色和运动，再做全片。脚本检查 MP4 帧数与完整解码。另核对时长、原声音频哈希、切点前后、手球接触、最后字幕与片尾。检查真实文件后再报告。
+- 仅改局部时保留原片，按关键帧边界分段，重渲目标范围并复制其他视频段，按实际帧数/帧率设 concat 时长，复用原音轨。用 ffprobe 的 packet data_hash 比较未改区间，检查时间戳。未比对不得宣称逐帧相同。
+- 交付成片、可编辑分镜、关键帧预览及所需独立片尾。区分验收、技术校验与发布。保留旧版，未经授权不发布。</p></main></body></html>

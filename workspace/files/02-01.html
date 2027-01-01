@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>项目现状 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src2">← 返回项目</a></header><main><small>王牌灵感局 AIGC Prompt Deck</small><h1>项目现状</h1><h2>王牌灵感局｜项目现状与开发约定</h2><p>更新日期：2026-11-13
+仓库：&lt;https://gitee.com/ace-inspiration-hub/ace-inspiration-deck&gt;</p><h2>当前基线</h2><p>- 本次核对的 Gitee `main` 提交：`2d4bfa92f771d2acd69c7f82e8773a5e6f5162bd`（2026-11-07，提交说明为同步已发布网站 V6）。
+- 网站公开地址：&lt;https://ace-inspiration-deck.luyutingg1.chatgpt.site/&gt;。上次记录的 V6 发布成功；本次没有重新发布，也没有重新检查线上页面。
+- Gitee 仓库现有 `dist/` 静态页面与资源、`backend/flask-login/` 登录演示服务，以及 `ace-inspiration-deck-v3.zip`。
+- V3 压缩包与 `dist/` 页面是两份不同用途的内容。当前协作以前端 `dist/` 为主；压缩包先保留作历史参考，不要直接覆盖 `dist/`。
+- 原页面把 CSS、JavaScript 都写在 `dist/index.html`。本次在 `codex/project-handoff` 分支将它们拆到 `dist/css/style.css` 和 `dist/js/app.js`，保留原页面结构与交互，并把魔术师图片引用改为仓库里现有的 `magician-cutout.webp`。
+- 当前前端尚未在浏览器中验收；此分支也尚未推送或合并。不要把本次本地整理当成已上线版本。</p><h2>目前功能与边界</h2><p>- 前端已有三大卡套、分类筛选、关键词搜索、卡片抽取／翻转、复制、收藏、贡献表单和魔术师提示。
+- 登录目前是前端演示逻辑：输入非空学号并使用演示密码 `198517` 即可显示身份卡；它没有调用 Flask 接口，也不是校园账号认证。
+- 收藏和贡献数据目前保存在当前浏览器的 `localStorage`，不同成员、设备和浏览器之间不会自动共享。
+- Flask 登录演示位于 `backend/flask-login/`，仅供本地集成练习；内存白名单、固定示例口令和 mock token 不构成可公开使用的生产认证服务。
+- 当前未配置或确认提示词爬虫数据来源；页面中的提示词仍是静态示例数据。</p><h2>文件职责</h2><p>```text
+dist/
+├─ index.html          页面结构
+├─ css/style.css       页面样式与响应式规则
+├─ js/app.js           当前页面交互与 Mock 数据
+└─ assets/             图片、图标等静态资源</p><p>backend/flask-login/   独立的本地登录 API 演示
+ace-inspiration-deck-v3.zip  V3 项目打包参考，暂非 dist 的构建输入
+TASK_BOARD.md          三人协作任务白板
+```</p><p>Gitee Pages/Sites 当前配置的静态目录是 `dist/`，所以前端改动暂时以 `dist/` 为部署目录。后续拆出更多 JS 模块时，也放在 `dist/js/` 并从 `index.html` 引用，避免维护两份前端。</p><h2>协作约定</h2><p>1. `main` 作为共同稳定基线；不要直接把未验收的页面改动推到 `main`。
+2. 前端整理先由一人负责；队友可以审查和记录问题，不要同时编辑同一个 `index.html` 或 `js/app.js`。
+3. 每个清晰的小改动单独提交到短期分支，再通过 Gitee Pull Request 合并。
+4. 合并前由另一位成员按 `TASK_BOARD.md` 的验收清单检查；出现冲突先沟通，由文件负责人整合。
+5. `dist/` 改动合并后才代表仓库中的发布候选内容；合并不等于线上部署完成。</p><h2>本地预览</h2><p>这是静态页面，可用任意本地静态服务器预览 `dist/`。直接双击 `dist/index.html` 也可以查看页面，但复制剪贴板等浏览器功能在 `本机资料` 环境可能受限。Flask 演示服务需按 `backend/flask-login/README.md` 单独启动；它当前没有接入此页面。</p></main></body></html>

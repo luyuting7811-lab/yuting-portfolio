@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="reader.css"><title>工具说明 · 卢雨婷</title></head><body><header><b>LYT</b><a target="_top" href="../#src8">← 返回项目</a></header><main><small>羽毛球精彩集锦 MCP 工具</small><h1>工具说明</h1><h2>羽毛球精彩集锦 MCP Server</h2><p>这是一个本机运行、可在 Windows 和 macOS 共用同一份 TypeScript 源码的 MCP Server。它负责读取视频元数据、提取带时间码的预览帧、保存个人球员档案，并按调用方已确认的时间码生成 MP4。Server 本身不会上传视频，也不会调用外部 AI 服务；MCP 客户端如何处理返回的预览图片由客户端决定，详见隐私说明。</p><p>实现使用 MCP TypeScript SDK 当前稳定的 v2 包 `@modelcontextprotocol/server`，通过 stdio、`McpServer.registerTool()`、`registerPrompt()` 和 `serveStdio()` 提供本机工具；参考MCP TypeScript SDK v2 官方入门文档与stdio 文档。</p><h2>能做什么</h2><p>- `list_player_profiles`：查看当前电脑的球员档案。
+- `manage_player_profile`：新建、完整编辑、删除、导入和导出档案。档案字段会在写入前校验；无效档案不会覆盖原文件。导入时可改 ID 和名称，导出遇到已有文件会拒绝覆盖。
+- `inspect_badminton_video`：用 FFprobe 读取时长、容器、视频编码、帧率、尺寸、旋转与音轨，并用 FFmpeg 生成带时间码的预览图。方向按视频实际显示方向报告。
+- `extract_review_frames`：按时间顺序提取连续复核帧。每次最多 12 秒、每秒最多 4 帧、最多 48 张；更长内容要分批查看。
+- `render_badminton_highlights`：仅处理明确传入且标为 `confirmed: true` 的片段。生成新的 H.264 MP4，不改写源视频；默认保留实际观看方向、比例和第一条现场音轨。
+- `badminton_highlight_workflow`：可在 MCP 客户端中复用的工作流提示词。</p><h2>识别边界</h2><p>Server 不会自动识别球员、球拍触球、球路、下网、出界或击球质量。全片预览使用稀疏抽帧，只适合先看人物、球场和构图。视觉模型或用户复核候选球时，应观察连续帧中羽毛球的位置变化，结合过网过程与落点判断轨迹；羽毛球太小、模糊或被遮挡时要写“不确定”，不能把挥拍方向猜成球路。好的网前落点不等于下网；需要确认球碰网落下或没有过网，才能标为下网。只有明确确认的片段才传给渲染工具。</p><p>档案用于给视觉模型或人工复核提供每个人自己的外观、位置、排除对象和剪辑偏好。成片时长偏好是筛选参考；精彩球不足时应缩短成片，不用普通球补足目标时长。</p><h2>安装</h2><p>需要 Node.js 20 或更新版本、npm，以及 `ffmpeg` 和 `ffprobe`。Node.js 请安装当前 LTS 版本：Node.js 官方下载页。安装后在新终端检查：</p><p>```text
+node --version
+npm --version
+```</p><h2>Windows</h2><p>1. 在 Node.js 官方下载页 下载 Windows Installer（`.msi`）并安装 LTS 版本。安装后重新打开 PowerShell。
+2. 在 PowerShell 安装 FFmpeg：</p><p>```powershell
+   winget install --id Gyan.FFmpeg --exact
+   ```</p><p>也可以从 FFmpeg 官方下载页面进入 Windows 构建版本页面。手动安装时，把包含 `ffmpeg.exe` 和 `ffprobe.exe` 的 `bin` 目录加入 PATH。
+3. 重新打开 PowerShell，检查两个命令都能运行：</p><p>```powershell
+   ffmpeg -version
+   ffprobe -version
+   ```</p><h2>macOS</h2><p>1. 在 Node.js 官方下载页下载 macOS Installer（`.pkg`）并安装当前 LTS 版本；也可以使用自己已有的 Node.js 版本管理器。安装后重新打开“终端”。
+2. 如尚未安装 Homebrew，请先按 Homebrew 官方安装说明安装。然后安装 FFmpeg：</p><p>```sh
+   brew install ffmpeg
+   ```</p><p>Homebrew 的 FFmpeg 配方同时提供 `ffmpeg` 和 `ffprobe` 命令：FFmpeg 配方。
+3. 检查安装：</p><p>```sh
+   node --version
+   npm --version
+   ffmpeg -version
+   ffprobe -version
+   ```</p><h2>安装项目依赖</h2><p>在项目目录运行：</p><p>```sh
+npm install
+npm run build
+```</p><p>开发时可用 `npm run dev` 直接以 TypeScript 启动。MCP 客户端连接时会自行启动 stdio Server；不要在终端里另开一个 server 进程后再让客户端连接。</p><h2>接入 Codex</h2><p>Codex CLI、桌面端与 IDE 扩展共用 Codex MCP 设置。把下面的例子合并到个人 `config.toml` 的独立表中；每台电脑需要改成自己机器上的项目路径。不要把包含个人路径的配置文件提交到项目仓库。</p><h2>Windows 配置</h2><p>个人配置位置：`%USERPROFILE%\.codex\config.toml`。Windows TOML 路径建议使用正斜杠：</p><p>```toml
+[mcp_servers.badminton_highlights]
+command = &quot;node&quot;
+args = [&quot;本机资料&quot;]
+cwd = &quot;本机资料&quot;
+```</p><p>把 `本机资料` 替换成项目实际目录。保存后重启 Codex，并运行 `codex mcp list` 查看服务器是否已配置。</p><h2>macOS 配置</h2><p>个人配置位置：`~/.codex/config.toml`：</p><p>```toml
+[mcp_servers.badminton_highlights]
+command = &quot;node&quot;
+args = [&quot;/PATH/TO/打球剪辑工具/dist/index.js&quot;]
+cwd = &quot;/PATH/TO/打球剪辑工具&quot;
+```</p><p>把 `/PATH/TO/打球剪辑工具` 替换成项目实际目录。保存后重启 Codex，并运行 `codex mcp list` 查看服务器是否已配置。Codex 官方 MCP 配置说明见本地 MCP 设置文档。</p><h2>配置 FFmpeg 路径</h2><p>Server 启动后会让操作系统从 PATH 查找 `ffmpeg` 和 `ffprobe`。如果它们没有加入 PATH，可以在本机用户数据目录创建 `settings.json`：</p><p>- Windows：`%APPDATA%\badminton-highlight-mcp\settings.json`
+- macOS：`~/Library/Application Support/badminton-highlight-mcp/settings.json`
+- Linux：`$XDG_CONFIG_HOME/badminton-highlight-mcp/settings.json`，未设置时为 `~/.config/badminton-highlight-mcp/settings.json`</p><p>内容格式如下，请替换成本机可执行文件路径：</p><p>```json
+{
+  &quot;ffmpegPath&quot;: &quot;PATH/TO/ffmpeg&quot;,
+  &quot;ffprobePath&quot;: &quot;PATH/TO/ffprobe&quot;
+}
+```</p><p>也可为 MCP 进程设置 `BADMINTON_MCP_FFMPEG` 和 `BADMINTON_MCP_FFPROBE` 环境变量；环境变量优先于 `settings.json`，都未设置时使用 PATH。若工具找不到 FFmpeg，会返回中文安装提示，不会静默跳过。</p><h2>档案与隐私</h2><p>档案只存放在每个操作系统的本机用户数据目录中，与源码仓库、视频文件及朋友的电脑分开：</p><p>- Windows：`%APPDATA%\badminton-highlight-mcp\profiles\`
+- macOS：`~/Library/Application Support/badminton-highlight-mcp/profiles/`
+- Linux：`$XDG_CONFIG_HOME/badminton-highlight-mcp/profiles/`，未设置时为 `~/.config/badminton-highlight-mcp/profiles/`</p><p>可用 `BADMINTON_MCP_DATA_DIR` 为当前电脑指定另一个数据目录。不要将个人档案、视频路径或 Codex 的个人配置提交到仓库。</p><p>仓库只附带一个空白模板：examples/blank-profile.json。它没有预设某位用户的衣服、位置或击球规则。你可以复制模板并填写外观线索、球场位置、需要排除的其他球员、希望保留/排除的击球类型、时长、画幅和声音偏好，然后通过 `manage_player_profile` 的 `import` 操作导入。也可以直接用 `create` 新建。</p><h2>朋友如何安装并创建自己的档案</h2><p>1. 把项目源码 ZIP 或 Git 仓库分享给朋友；不要把视频、个人用户数据目录或含个人路径的 Codex 配置一起打包。
+2. 朋友在自己的电脑分别安装 Node.js 与 FFmpeg，然后在解压后的项目目录运行 `npm install` 和 `npm run build`。
+3. 按本机系统修改本 README 的 Codex 配置示例，路径指向朋友自己电脑上的项目目录；重启 Codex。
+4. 朋友在 Codex 中调用 `manage_player_profile` 的 `create` 操作填写自己的特征，或复制 `examples/blank-profile.json` 并用 `import` 导入。也可以导入你导出的偏好，再指定 `newId` 和 `newName` 后自行修改。</p><p>档案文件是纯 JSON，不包含视频；每台电脑各自在本机用户数据目录保存档案。Server 不联网访问其他电脑，也不扫描视频目录；它只读取工具调用明确传入的本地视频路径，渲染时只新建 MP4，不改动源视频。朋友在自己的电脑运行时，无法通过这个 stdio Server 读取你电脑上的视频或档案。</p><p>Server 本身不上传视频，也不调用外部 AI。不过，`inspect_badminton_video` 和 `extract_review_frames` 会把生成的预览图片作为 MCP 图片结果交给客户端；如果客户端把图片发给云端视觉模型，图片的数据处理取决于该客户端/模型服务。希望画面始终留在本机时，请使用本地视觉模型或人工复核。</p><p>字段说明</p><p>| 字段 | 用途 |
+| --- | --- |
+| `id`、`name` | 本机唯一 ID 与显示名称；ID 仅限小写字母、数字、`-`、`_` |
+| `appearance` | 上衣颜色、裤/裙、鞋、发型与其他显著外观线索 |
+| `courtPosition` | 例如近端、远端、左半场或右半场 |
+| `excludeOtherPlayers` | 容易被误认的对手或邻场人物线索 |
+| `preferredShotTypes`、`excludedShotTypes` | 该用户希望保留或明确排除的击球类型/规则 |
+| `durationPreference` | 最短、目标和最长成片秒数 |
+| `aspectRatioPreference` | `source`、`landscape_16_9`、`portrait_9_16` 或 `square`；改画幅时用留黑边方式，不裁画面 |
+| `soundPreference` | `keep_original` 或 `mute`；默认保留第一条现场音轨 |</p><h2>使用流程</h2><p>1. 在 Codex 对话中先调用 `list_player_profiles`。没有档案时，复制并填写空白模板，或调用 `manage_player_profile` 新建。
+2. 调用 `inspect_badminton_video`，提供本机视频路径与 `profileId`。该工具输出元数据、预览图和文件时间码。
+3. 调用方视觉模型或用户结合档案检查全片，记录候选击球时间段。稀疏预览不代表已经看完所有击球；需要覆盖全片时，按时间顺序用 `extract_review_frames` 将视频分成不超过 12 秒的连续批次复核。该工具最多每秒 4 帧，仍可能漏掉快速触球；球路或结果无法确认时要标“不确定”。
+4. 如果人物、动作、球路或结果不清楚，就标记“不确定”并排除在成片外。不要因目标时长而添加普通球。
+5. 将明确确认的片段交给 `render_badminton_highlights`。每段都必须带原视频起止秒数、击球类型、保留理由、0–1 置信度、`confirmed: true`，以及 `decisionSource: &quot;visual_model&quot;` 或 `&quot;human&quot;`。
+6. 工具返回新 MP4 路径和逐段时间码清单。源视频保留原样；已有目标文件不会被覆盖。</p><p>`inspect_badminton_video` 和 `extract_review_frames` 默认将 PNG 写入 MCP 配置里的工作目录 `cwd`，也可通过 `outputDirectory` 另指定目录。渲染工具同理。只有预览 PNG 与新成片会写入输出目录。</p><h2>常见问题</h2><p>提示找不到 FFmpeg/FFprobe</p><p>重新打开终端确认 `ffmpeg -version` 与 `ffprobe -version` 都能运行。若只在某个应用环境中运行失败，可在用户数据目录的 `settings.json` 填写两者路径，或在 Codex `env` 配置中设置对应环境变量。</p><p>MCP 工具没有出现</p><p>确认先运行了 `npm install` 和 `npm run build`，Codex 配置里的路径指向生成的 `dist/index.js`，`cwd` 指向项目目录；随后重启 Codex 并查看 MCP 服务器状态。</p><p>档案导入失败</p><p>导入文件必须是小于 256 KB 的合法 JSON，且符合 `examples/blank-profile.json` 的字段结构。若 ID 已存在，为导入设置不同的 `newId`；无效文件不会修改已有档案。</p><p>渲染失败或结果没有声音</p><p>确认 FFmpeg 支持 `libx264` 编码并有足够磁盘空间。源视频没有音轨时，结果自然没有声音；档案选择静音时也会生成无音轨 MP4。</p><p>为什么没有自动判断下网、出界或扣杀？</p><p>元数据和稀疏抽帧不能可靠判断这些事件。本项目不伪装成击球识别模型；需要调用视觉模型或人工查看连续复核帧，再把确认过的片段交给渲染工具。</p></main></body></html>

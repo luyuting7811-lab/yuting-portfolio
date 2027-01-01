@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Plant's Cheapest Megawatt — cutting compressed air costs by 30%</title>
+<meta name="description" content="Compressed air is often 10–30% of a plant's electricity bill and only 10–15% of it reaches the tool. A practical guide to cutting the cost by 30% without touching production.">
+<style>
+  :root{
+    --ink:#14202E; --muted:#5B6675; --faint:#8A94A3;
+    --teal:#0B7C86; --amber:#D9863D; --red:#B8403A;
+    --paper:#FAF8F4; --line:#E3DCD1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:#fff; color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    font-size:19px; line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px 96px}
+  .kicker{
+    font-size:12.5px; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--teal); margin:64px 0 18px;
+  }
+  h1{
+    font-size:clamp(32px,5vw,50px); line-height:1.1; letter-spacing:-.02em;
+    margin:0 0 20px; font-weight:700;
+  }
+  .deck{
+    font-size:clamp(18px,2.4vw,22px); line-height:1.45; color:var(--muted);
+    font-weight:400; margin:0 0 36px;
+  }
+  figure{margin:0 0 44px}
+  figure img{width:100%; height:auto; display:block; border-radius:6px}
+  figcaption{
+    font-size:13.5px; color:var(--faint); margin-top:10px; line-height:1.5;
+  }
+  .lede p:first-of-type{font-size:21px; line-height:1.6}
+  p{margin:0 0 24px}
+  strong{font-weight:650}
+  a{color:var(--teal); text-decoration:none; border-bottom:1px solid rgba(11,124,134,.35)}
+  a:hover{border-bottom-color:var(--teal)}
+  h2{
+    font-size:clamp(24px,3.2vw,29px); line-height:1.25; letter-spacing:-.01em;
+    margin:64px 0 22px; padding-top:34px; border-top:1px solid var(--line);
+  }
+  h3{
+    font-size:20px; line-height:1.35; margin:38px 0 12px;
+    color:var(--teal); font-weight:650;
+  }
+  ul,ol{margin:0 0 24px; padding-left:24px}
+  li{margin:0 0 12px}
+  hr{display:none}
+  .callout{
+    background:var(--paper); border-left:3px solid var(--teal);
+    padding:20px 24px; margin:0 0 28px; border-radius:0 4px 4px 0;
+  }
+  .callout p{margin:0}
+  table{
+    width:100%; border-collapse:collapse; margin:0 0 28px; font-size:16px;
+  }
+  th,td{padding:11px 10px; text-align:left; border-bottom:1px solid var(--line)}
+  th{font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); font-weight:700}
+  td:not(:first-child),th:not(:first-child){text-align:right}
+  tr:last-child td{border-bottom:1px solid var(--ink); font-weight:650}
+  .cta{
+    display:inline-block; margin-top:8px; padding:15px 26px;
+    background:var(--teal); color:#fff; border:0; border-radius:4px;
+    font-weight:650; font-size:17px;
+  }
+  .cta:hover{background:#0a6d76; border:0}
+  .credit{
+    margin-top:72px; padding-top:24px; border-top:1px solid var(--line);
+    font-size:13px; color:var(--faint); line-height:1.6;
+  }
+  @media (max-width:600px){
+    body{font-size:17.5px}
+    .wrap{padding:0 18px 64px}
+    .kicker{margin-top:40px}
+    table{font-size:14.5px}
+    th,td{padding:9px 6px}
+  }
+  @media print{
+    body{font-size:11.5pt}
+    .cta{background:none; color:var(--teal); border:1px solid var(--teal)}
+    h2{page-break-after:avoid}
+    figure{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Compressed Air &middot; Energy</div>
+
+  <h1>Your Plant's Cheapest Megawatt</h1>
+  <p class="deck">A practical guide to cutting compressed air costs by 30% — without touching production.</p>
+
+  <figure>
+    <img src="assets/cover-industrial-night.jpg" alt="A large industrial complex lit at night, seen from across the water">
+    <figcaption>Heavy industry runs on compressed air — and pays for it twice, once at the meter and once in the losses nobody measures.</figcaption>
+  </figure>
+
+  <div class="lede">
+  <p>Most plant managers can quote their electricity rate to two decimals. Far fewer can tell you how much of that bill is escaping through a six-millimetre hole in a seven-bar line.</p>
+
+  <p>That gap is where margin disappears. Compressed air is usually the single largest electrical load in a plant after motive power — commonly <strong>10–30% of total consumption</strong> — and it is simultaneously the least efficient utility in the building. Only about <strong>10–15% of the energy entering a compressor</strong> reaches the tool as useful work. The rest leaves as heat, noise, and leakage.</p>
+
+  <p>The good news: unlike raw material costs or labour markets, compressed air is almost entirely under your control. Here is where the money actually goes, and what moves it.</p>
+  </div>
+
+  <figure>
+    <img src="assets/01-energy-flow.png" alt="Stacked bar showing 12 units of useful work, 72 units of heat, and 16 units of losses per 100 units of electricity">
+    <figcaption>Per 100 units of electricity drawn, roughly 12 do useful work. The largest recoverable loss is not leakage — it is heat.</figcaption>
+  </figure>
+
+  <h2>Where the money goes</h2>
+
+  <h3>1. Leaks: the silent 25%</h3>
+  <p>A well-maintained network loses <strong>10%</strong> of its air. An average one loses <strong>20–30%</strong>. A neglected one loses more.</p>
+  <p>Leaks are invisible, harmless-looking, and cumulative. A single 3&nbsp;mm orifice at 7&nbsp;bar bleeds roughly <strong>1.2&nbsp;kW continuously</strong> — about 10,000&nbsp;kWh a year, or around €1,500 at €0.15 per kWh. Plants that pressure-test their network cold typically find <strong>40 to 200 such points</strong>. They are also cheap to fix: an ultrasonic survey plus a maintenance week typically pays for itself inside <strong>nine to twelve months</strong>.</p>
+
+  <div class="callout">
+    <p><strong>Fix this first.</strong> Every other investment — a new compressor, variable speed drive, heat recovery — is sized against a demand figure that leaks inflate. Optimising a leaking system is like insulating a house with the windows open.</p>
+  </div>
+
+  <h3>2. Part-load operation: where oversized compressors go to die</h3>
+  <p>Compressors are usually selected for a peak, then run far below it. A fixed-speed screw compressor at 50% load can consume <strong>70–80% of its full-load power</strong> — you pay for air you never use.</p>
+  <p>Two fixes, in order of cost-effectiveness:</p>
+  <ul>
+    <li><strong>Sequencing.</strong> Put the right machines on the right duties: trim the load with the smallest suitable unit instead of idling a large one. A sequencing controller typically costs a fraction of a new compressor and captures most of the saving.</li>
+    <li><strong>Variable speed drive.</strong> A VSD unit tracks demand instead of cycling. On systems with genuinely variable load, specific power improves by <strong>15–30%</strong> over a fixed-speed equivalent. On a steady, near-full-load duty, it will never pay back — measure first.</li>
+  </ul>
+
+  <h3>3. Heat: the free upgrade nobody connects</h3>
+  <p>Roughly <strong>94% of compressor input energy</strong> is available as recoverable heat. In most plants it is ducted to the roof.</p>
+  <p>A heat-recovery package can supply <strong>50–70% of a site's hot water</strong> demand, or pre-heat boiler feedwater, cutting gas or electric heating bills directly. Payback on industrial heat recovery commonly lands between <strong>one and three years</strong> — and unlike efficiency projects, it does not touch the production process at all, which makes it easy to approve.</p>
+
+  <h2>Do the arithmetic before the catalogue</h2>
+  <p>The mistake most plants make is buying a compressor instead of buying a result. Run the numbers in this order:</p>
+  <ol>
+    <li><strong>Baseline.</strong> Meter the system for two weeks at the real duty cycle. Nameplate figures are marketing; your load profile is the truth.</li>
+    <li><strong>Losses.</strong> Audit leaks, pressure drop, and artificial demand (regulators set higher than the process needs). This is your free money.</li>
+    <li><strong>Right-size.</strong> With losses removed, the demand curve usually looks different — often smaller, always more variable. <em>Now</em> choose hardware.</li>
+    <li><strong>Then finance.</strong> Total cost of ownership, not purchase price. Over a ten-year life, <strong>energy is typically 70–80% of the cost</strong>, capital is 10–15%, and maintenance the rest. A machine that is 15% cheaper to buy and 15% less efficient is the expensive option.</li>
+  </ol>
+
+  <figure>
+    <img src="assets/03-tco-split.png" alt="Donut chart: energy 75 percent, capital 15 percent, maintenance 10 percent of ten-year cost">
+    <figcaption>The 15% you negotiate at purchase decides 15% of the cost. The 75% you never look at decides the rest.</figcaption>
+  </figure>
+
+  <h2>What it looks like in practice</h2>
+  <p>A two-shift metal parts plant, 4,000 operating hours a year, three fixed-speed compressors totalling 205&nbsp;kW. Installed in 2013. Never audited.</p>
+  <p>The baseline was unremarkable and, for the industry, entirely typical: <strong>22% leakage</strong>, average load <strong>58% of capacity</strong>, measured specific power <strong>7.9&nbsp;kW per m³/min</strong> — roughly 25% worse than the same machines would deliver at their design point.</p>
+  <p>Twelve weeks of work:</p>
+
+  <table>
+    <thead><tr><th>Measure</th><th>Cost</th><th>Annual saving</th></tr></thead>
+    <tbody>
+      <tr><td>Leak survey + seal and joint replacement</td><td>€14k</td><td>€19k</td></tr>
+      <tr><td>Sequencing controller on the three existing units</td><td>€9k</td><td>€11k</td></tr>
+      <tr><td>Heat recovery to process hot water</td><td>€38k</td><td>€22k gas</td></tr>
+      <tr><td><strong>Combined</strong></td><td><strong>€61k</strong></td><td><strong>€52k</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>No compressor was purchased. The plant deferred a planned €120k replacement by four years. Simple payback on the whole programme: <strong>14 months</strong>.</p>
+  <p>Not every site will see these numbers. Plants already running VSD-led, sequenced systems with an active leak programme have far less headroom — and should be told so honestly rather than sold a survey they do not need.</p>
+
+  <h2>What to demand from a supplier</h2>
+  <p>Anyone can quote a sound level and a colour. Ask for these five things instead:</p>
+  <ul>
+    <li><strong>A measured baseline</strong> of your existing system, not an estimate.</li>
+    <li><strong>Guaranteed specific power</strong> (kW per m³/min) at <em>your</em> duty point — in writing, with the measurement standard named.</li>
+    <li><strong>Part-load performance data</strong>, including the control strategy and the assumed load profile.</li>
+    <li><strong>A service commitment with response times</strong>, because unplanned compressor downtime stops production faster than almost any other utility failure.</li>
+    <li><strong>A heat-recovery option quoted alongside the machine</strong>, not as a later upsell.</li>
+  </ul>
+  <p>A supplier who cannot provide the first three is selling boxes, not air.</p>
+
+  <h2>The takeaway</h2>
+  <p>Compressed air is the rare industrial cost that can be cut by a third with existing technology, no production risk, and payback measured in months rather than years. The plants that do it are not buying better machines — they are measuring what they already own.</p>
+  <p><strong>Start with the survey, not the purchase order.</strong> A two-week baseline and a leak audit will tell you more about your next compressor than any brochure — and they cost a fraction of one.</p>
+
+  <p><a class="cta" href="#">Book a compressed air audit &rarr;</a></p>
+
+  <div class="credit">
+    Cover photo by <a href="https://commons.wikimedia.org/wiki/File:Okayama-Night_view_of_the_industrial_plant_in_Mizushima-xl.jpg">Yudai_photography</a>, licensed CC BY 4.0.
+    Charts original, based on typical published ranges for industrial rotary-screw systems; they illustrate orders of magnitude, not a specific site.
+  </div>
+
+</div>
+</body>
+</html>
